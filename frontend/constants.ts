@@ -5,7 +5,7 @@ const { env } = process
 const config = {
     url: {
         api: env.API_URL,
-        cdn: 'https://s3.login.no/beehive',
+        cdn: 'https://tekkom-beehive.s3.de.io.cloud.ovh.net',
         gitlab: 'https://gitlab.login.no',
         github: 'https://github.com/login-linjeforeningen-for-it',
         login: 'https://login.no',
