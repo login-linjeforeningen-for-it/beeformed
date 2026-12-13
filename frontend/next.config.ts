@@ -11,7 +11,14 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'tekkom-beehive.s3.de.io.cloud.ovh.net',
+                hostname: 'cdn.login.no',
+                port: '',
+                pathname: '/**',
+                search: '',
+            },
+            {
+                protocol: 'https',
+                hostname: 'tekkom-cdn.s3.de.io.cloud.ovh.net',
                 port: '',
                 pathname: '/**',
                 search: '',
