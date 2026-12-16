@@ -13,27 +13,27 @@
   },
   "dependencies": {
     "jsqr": "^1.4.0",
-    "lucide-react": "^1.61.0",
-    "next": "^16.4.3",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "uibee": "^3.3.3",
+    "uibee": "^3.4.0",
     "utilbee": "^1.4.9"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@tailwindcss/postcss": "^4.3.3",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.4.5",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.13.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-tailwindcss": "^4.4.0",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
