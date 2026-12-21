@@ -55,9 +55,11 @@ export default function SubmissionsTable({ data, totalRows }: SubmissionsTablePr
             <ConfirmPopup
                 isOpen={confirmCancel !== null}
                 header={confirmCancel?.row.status === 'waitlisted' ? 'Leave Waitlist' : 'Cancel Submission'}
-                description={confirmCancel?.row.status === 'waitlisted'
-                    ? 'Are you sure you want to leave the waitlist? You will lose your spot.'
-                    : 'Are you sure you want to cancel your submission? This cannot be undone.'}
+                description={
+                    confirmCancel?.row.status === 'waitlisted'
+                        ? 'Are you sure you want to leave the waitlist? You will lose your spot.'
+                        : 'Are you sure you want to cancel your submission? This cannot be undone.'
+                }
                 confirmText='Confirm'
                 cancelText='Keep'
                 variant='warning'
@@ -77,10 +79,10 @@ export default function SubmissionsTable({ data, totalRows }: SubmissionsTablePr
                     {
                         key: 'status',
                         highlight: {
-                            'registered': 'green',
-                            'waitlisted': 'yellow',
-                            'cancelled': 'gray',
-                            'rejected': 'red'
+                            registered: 'green',
+                            waitlisted: 'yellow',
+                            cancelled: 'gray',
+                            rejected: 'red'
                         }
                     },
                     { key: 'submitted_at', label: 'Submitted At', sortable: true, render: (v) => formatDateTime(v as string) }
@@ -94,26 +96,10 @@ export default function SubmissionsTable({ data, totalRows }: SubmissionsTablePr
     function renderMenuItems(row: GetSubmissionsProps['data'][number], id: string) {
         return (
             <>
-                <MenuButton
-                    icon={<Eye />}
-                    text='View'
-                    hotKey='V'
-                    onClick={() => router.push(`/submissions/${id}`)}
-                />
-                <MenuButton
-                    icon={<QrCode />}
-                    text='QR Code'
-                    hotKey='Q'
-                    onClick={() => handleShowQR(id)}
-                />
+                <MenuButton icon={<Eye />} text='View' hotKey='V' onClick={() => router.push(`/submissions/${id}`)} />
+                <MenuButton icon={<QrCode />} text='QR Code' hotKey='Q' onClick={() => handleShowQR(id)} />
                 {canCancel(row) && (
-                    <MenuButton
-                        icon={<Trash />}
-                        text='Cancel'
-                        hotKey='C'
-                        onClick={() => handleCancel(row)}
-                        className='text-red-400'
-                    />
+                    <MenuButton icon={<Trash />} text='Cancel' hotKey='C' onClick={() => handleCancel(row)} className='text-red-400' />
                 )}
             </>
         )

@@ -48,7 +48,7 @@ function pathIsAllowedWhileUnauthorized(path: string) {
 async function tokenIsValid(token: string): Promise<boolean> {
     try {
         const userInfo = await fetch(appConfig.authentik.url.userinfo, {
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Authorization: `Bearer ${token}` }
         })
 
         if (!userInfo.ok) {
@@ -59,7 +59,7 @@ async function tokenIsValid(token: string): Promise<boolean> {
     } catch (error) {
         console.log(`API Error (middleware.ts): ${error}`, {
             message: (error as Error).message,
-            stack: (error as Error).stack,
+            stack: (error as Error).stack
         })
 
         return false

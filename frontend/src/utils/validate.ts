@@ -56,8 +56,11 @@ export function getRequiredDate(formData: FormData, key: string): string {
 }
 
 export function getOptionalArray(formData: FormData, key: string): string[] | null {
-    const value = formData.get(key) as string || ''
-    const array = value.split(',').map(s => s.trim()).filter(s => s !== '')
+    const value = (formData.get(key) as string) || ''
+    const array = value
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => s !== '')
     return array.length > 0 ? array : null
 }
 

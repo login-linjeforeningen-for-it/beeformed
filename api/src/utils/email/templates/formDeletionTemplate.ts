@@ -12,7 +12,8 @@ export function createFormDeletionWarningTemplate(content: FormDeletionWarningEm
             title: subject,
             preheader: message,
             header: 'Form Deletion Warning',
-            body: buildWarningCard(content.name,
+            body: buildWarningCard(
+                content.name,
                 Bun.escapeHTML(message),
                 'Forms are deleted automatically 6 months after creation and cannot be extended.',
                 'If you no longer need the form, no action is required.'
@@ -21,10 +22,13 @@ export function createFormDeletionWarningTemplate(content: FormDeletionWarningEm
             actionText: 'Open Form'
         }),
         text: appendEmailFooter([
-            `Hi ${name},`, '',
+            `Hi ${name},`,
+            '',
             message,
-            'Forms are deleted automatically 6 months after creation and cannot be extended.', '',
-            `Open your form here: ${content.actionUrl}`, '',
+            'Forms are deleted automatically 6 months after creation and cannot be extended.',
+            '',
+            `Open your form here: ${content.actionUrl}`,
+            '',
             'If you no longer need the form, no action is required.'
         ])
     }

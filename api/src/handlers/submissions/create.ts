@@ -28,7 +28,7 @@ function hasRequiredFieldValue(field: { field_type: string; options: string[] | 
     if (field.field_type === 'checkbox' && (!Array.isArray(field.options) || field.options.length === 0)) {
         return isRequiredSwitchValue(value)
     }
-    if (Array.isArray(value)) return value.some(item => String(item).trim().length > 0)
+    if (Array.isArray(value)) return value.some((item) => String(item).trim().length > 0)
     if (value === null || value === undefined) return false
     return String(value).trim().length > 0
 }
@@ -61,36 +61,34 @@ function valueSchemaFor(field: FieldDefinition): z.ZodType {
         case 'textarea':
             return z.string({ error: 'must be text' })
         case 'number':
-            return z.union([z.number(), z.string()], { error: 'must be a number' })
-                .refine(v => Number.isFinite(typeof v === 'number' ? v : Number(v)), 'must be a number')
+            return z
+                .union([z.number(), z.string()], { error: 'must be a number' })
+                .refine((v) => Number.isFinite(typeof v === 'number' ? v : Number(v)), 'must be a number')
         case 'date':
-            return z.string({ error: 'must be a valid date (YYYY-MM-DD)' })
+            return z
+                .string({ error: 'must be a valid date (YYYY-MM-DD)' })
                 .regex(DATE_RE, 'must be a valid date (YYYY-MM-DD)')
-                .refine(s => !Number.isNaN(Date.parse(`${s}T00:00:00Z`)), 'must be a valid date (YYYY-MM-DD)')
+                .refine((s) => !Number.isNaN(Date.parse(`${s}T00:00:00Z`)), 'must be a valid date (YYYY-MM-DD)')
         case 'time':
-            return z.string({ error: 'must be a valid time (HH:MM)' })
-                .regex(TIME_RE, 'must be a valid time (HH:MM)')
+            return z.string({ error: 'must be a valid time (HH:MM)' }).regex(TIME_RE, 'must be a valid time (HH:MM)')
         case 'datetime':
-            return z.string({ error: 'must be a valid date/time' })
-                .refine(s => !Number.isNaN(Date.parse(s)), 'must be a valid date/time')
+            return z.string({ error: 'must be a valid date/time' }).refine((s) => !Number.isNaN(Date.parse(s)), 'must be a valid date/time')
         case 'select':
         case 'radio': {
             const choice = z.string({ error: 'must be a single choice' })
-            return options.length > 0
-                ? choice.refine(v => options.includes(v), 'has an invalid selection')
-                : choice
+            return options.length > 0 ? choice.refine((v) => options.includes(v), 'has an invalid selection') : choice
         }
         case 'checkbox':
             if (options.length > 0) {
-                return z.union([z.string(), z.array(z.string())], { error: 'has an invalid selection' })
-                    .refine(v => (Array.isArray(v) ? v : [v]).every(item => options.includes(item)), 'has an invalid selection')
+                return z
+                    .union([z.string(), z.array(z.string())], { error: 'has an invalid selection' })
+                    .refine((v) => (Array.isArray(v) ? v : [v]).every((item) => options.includes(item)), 'has an invalid selection')
             }
-            return z.union([z.boolean(), z.number(), z.string()], { error: 'must be true or false' })
-                .refine(v => {
-                    if (typeof v === 'boolean') return true
-                    if (typeof v === 'number') return v === 0 || v === 1
-                    return BOOLEAN_STRINGS.includes(v.trim().toLowerCase())
-                }, 'must be true or false')
+            return z.union([z.boolean(), z.number(), z.string()], { error: 'must be true or false' }).refine((v) => {
+                if (typeof v === 'boolean') return true
+                if (typeof v === 'number') return v === 0 || v === 1
+                return BOOLEAN_STRINGS.includes(v.trim().toLowerCase())
+            }, 'must be true or false')
         default:
             return z.unknown()
     }
@@ -142,7 +140,7 @@ export default async function createSubmission(
 
         type FormFieldRow = { id: string; title: string; required: boolean; field_type: string; options: string[] | null }
         const fieldsFromForm: FormFieldRow[] = Array.isArray(form.fields) ? form.fields : []
-        const formFieldById = new Map<string, FormFieldRow>(fieldsFromForm.map(f => [f.id, f]))
+        const formFieldById = new Map<string, FormFieldRow>(fieldsFromForm.map((f) => [f.id, f]))
 
         const valuesByFieldId = new Map<string, unknown>()
         const invalidFields: string[] = []
@@ -160,9 +158,9 @@ export default async function createSubmission(
         }
 
         const missingRequired = fieldsFromForm
-            .filter(f => f.required)
-            .filter(f => !hasRequiredFieldValue(f, valuesByFieldId.get(f.id)))
-            .map(f => f.title)
+            .filter((f) => f.required)
+            .filter((f) => !hasRequiredFieldValue(f, valuesByFieldId.get(f.id)))
+            .map((f) => f.title)
 
         if (missingRequired.length > 0) {
             throw new HttpError(400, `Missing required fields: ${missingRequired.join(', ')}`)
@@ -183,14 +181,16 @@ export default async function createSubmission(
             actionUrl: `${config.FRONTEND_URL}/submissions/${result.submissionId}`,
             actionText: 'View Submission',
             submissionId: result.submissionId
-        }).catch(emailError => logError('Error sending confirmation email', {
-            event: 'submission.confirmation_email_failed',
-            submissionId: result.submissionId,
-            formId,
-            userId: req.user.id,
-            requestId: req.id,
-            error: emailError
-        }))
+        }).catch((emailError) =>
+            logError('Error sending confirmation email', {
+                event: 'submission.confirmation_email_failed',
+                submissionId: result.submissionId,
+                formId,
+                userId: req.user.id,
+                requestId: req.id,
+                error: emailError
+            })
+        )
     }
 
     return res.status(201).send({ id: result.submissionId, status: result.status })

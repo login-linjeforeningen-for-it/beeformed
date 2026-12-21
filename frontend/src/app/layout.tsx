@@ -12,11 +12,11 @@ import '@public/fonts/style.css'
 
 export const metadata: Metadata = {
     title: 'Login Forms',
-    description: 'Form management system',
+    description: 'Form management system'
 }
 
 const poppins = localFont({
-    src: './poppins.ttf',
+    src: './poppins.ttf'
 })
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -25,14 +25,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
     return (
         <html lang='en' className={`${theme} ${poppins.className} min-h-dvh`}>
-            <body className='flex h-full flex-col bg-login-800'>
+            <body className='bg-login-800 flex h-full flex-col'>
                 <header className='fixed top-0 z-50 h-fit w-full'>
                     <Navbar />
                 </header>
                 <main className='flex min-h-dvh w-full overflow-x-hidden pt-20 md:pt-22'>
-                    <ViewTransition>
-                        {children}
-                    </ViewTransition>
+                    <ViewTransition>{children}</ViewTransition>
                 </main>
                 <Footer />
                 <BottomNav />

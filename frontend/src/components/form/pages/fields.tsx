@@ -64,7 +64,7 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
             field_order: fieldsData.length + 1,
             operation: 'create'
         }
-        setFieldsData(prev => [...prev, newField])
+        setFieldsData((prev) => [...prev, newField])
     }
 
     function handleAddFieldAt(position: number) {
@@ -79,7 +79,7 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
             field_order: position + 1,
             operation: 'create'
         }
-        setFieldsData(prev => {
+        setFieldsData((prev) => {
             const newFields = [...prev]
             newFields.splice(position, 0, newField)
             newFields.forEach((field, i) => {
@@ -90,7 +90,7 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
     }
 
     function handleRemove(index: number) {
-        setFieldsData(prev => prev.map((f, i) => i === index ? { ...f, deleted: true } : f))
+        setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, deleted: true } : f)))
     }
 
     async function handleSubmit(e: React.FormEvent) {
@@ -173,18 +173,15 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                         key={index}
                         onDragOver={(e) => handleDragOver(e, index)}
                         onDrop={handleDrop}
-                        className={`rounded-xl border border-login-500 bg-login-700 p-4 ${
-                            draggedIndex === index ? 'opacity-50' : ''
-                        }`}
+                        className={`border-login-500 bg-login-700 rounded-xl border p-4 ${draggedIndex === index ? 'opacity-50' : ''}`}
                     >
                         <div className='mb-4 flex items-center justify-between'>
-                            <h3 className='font-semibold text-login-50'>Field {index + 1}</h3>
+                            <h3 className='text-login-50 font-semibold'>Field {index + 1}</h3>
                             <div className='flex space-x-2'>
                                 <button
                                     type='button'
                                     onClick={() => handleRemove(index)}
-                                    className='flex min-h-9 min-w-9 cursor-pointer items-center
-                                        justify-center rounded p-2 text-red-500 transition-colors hover:bg-login-600'
+                                    className='hover:bg-login-600 flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded p-2 text-red-500 transition-colors'
                                 >
                                     <X size={16} />
                                 </button>
@@ -192,8 +189,7 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                                     type='button'
                                     draggable
                                     onDragStart={() => handleDragStart(index)}
-                                    className='flex min-h-9 min-w-9 cursor-move items-center
-                                        justify-center rounded p-2 text-login-50 transition-colors hover:bg-login-600'
+                                    className='text-login-50 hover:bg-login-600 flex min-h-9 min-w-9 cursor-move items-center justify-center rounded p-2 transition-colors'
                                 >
                                     <GripVertical size={16} />
                                 </button>
@@ -212,7 +208,8 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                                 label='Title'
                                 value={field.title}
                                 onChange={(e) =>
-                                    setFieldsData(prev => prev.map((f, i) => i === index ? { ...f, title: e.target.value } : f))}
+                                    setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, title: e.target.value } : f)))
+                                }
                                 required
                                 className='col-span-1 md:col-span-2'
                             />
@@ -222,7 +219,7 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                                 label='Field Type'
                                 value={field.field_type}
                                 onChange={(value) =>
-                                    setFieldsData(prev => prev.map((f, i) => i === index ? { ...f, field_type: value as string } : f))
+                                    setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, field_type: value as string } : f)))
                                 }
                                 options={fieldTypeOptions}
                                 required
@@ -232,14 +229,13 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                                 name={`field_${index}_required`}
                                 label='Required'
                                 checked={field.required}
-                                onChange={(e) => setFieldsData(
-                                    prev => prev.map((f, i) => i === index ? { ...f, required: e.target.checked } : f)
-                                )}
+                                onChange={(e) =>
+                                    setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, required: e.target.checked } : f)))
+                                }
                                 switchOnly
                                 className='mt-2 justify-start md:mt-0 md:justify-center'
                             />
                         </div>
-
 
                         <Textarea
                             name={`field_${index}_description`}
@@ -247,7 +243,8 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                             label='Description'
                             value={field.description || ''}
                             onChange={(e) =>
-                                setFieldsData(prev => prev.map((f, i) => i === index ? { ...f, description: e.target.value } : f))}
+                                setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, description: e.target.value } : f)))
+                            }
                             className='col-span-2'
                         />
 
@@ -256,9 +253,9 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                                 name={`field_${index}_options`}
                                 label='Options'
                                 value={Array.isArray(field.options) ? field.options : []}
-                                onChange={(value) => setFieldsData(prev => prev.map((f, i) =>
-                                    i === index ? { ...f, options: value } : f
-                                ))}
+                                onChange={(value) =>
+                                    setFieldsData((prev) => prev.map((f, i) => (i === index ? { ...f, options: value } : f)))
+                                }
                                 placeholder='Add option and press Enter...'
                             />
                         )}
@@ -269,24 +266,16 @@ export default function EditFieldsPage({ fields, formId }: { fields: GetFieldsPr
                         <button
                             type='button'
                             onClick={() => handleAddFieldAt(index + 1)}
-                            className='flex size-11 cursor-pointer
-                                items-center justify-center rounded-full text-login-50
-                                transition-colors hover:bg-login-600 hover:text-login-300'
+                            className='text-login-50 hover:bg-login-600 hover:text-login-300 flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors'
                         >
                             <Plus size={24} />
                         </button>
                     </div>
                 ]
-
             })}
 
             <div className='flex space-x-3 pt-4'>
-                <Button
-                    text='Add Field'
-                    type='button'
-                    onClick={handleAddField}
-                    variant='secondary'
-                />
+                <Button text='Add Field' type='button' onClick={handleAddField} variant='secondary' />
                 <Button
                     text={loading ? 'Saving...' : 'Save Fields'}
                     type='submit'

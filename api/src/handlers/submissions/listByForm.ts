@@ -24,16 +24,12 @@ export default async function listSubmissionsByForm(
     const orderBy = req.query.order_by || 'submitted_at'
     if (!ORDER_MAP[orderBy]) throw new HttpError(400, 'Invalid order_by parameter')
 
-    const sqlFile = req.query.include_answers === 'true'
-        ? 'submissions/selectByFormWithAnswers.sql'
-        : 'submissions/selectByForm.sql'
+    const sqlFile = req.query.include_answers === 'true' ? 'submissions/selectByFormWithAnswers.sql' : 'submissions/selectByForm.sql'
 
-    const { sql, params } = await buildFilteredQuery(
-        sqlFile,
-        [formId],
-        req.query,
-        { searchFields: ['user_email', 'user_name', 'id::text'], orderField: ORDER_MAP[orderBy] }
-    )
+    const { sql, params } = await buildFilteredQuery(sqlFile, [formId], req.query, {
+        searchFields: ['user_email', 'user_name', 'id::text'],
+        orderField: ORDER_MAP[orderBy]
+    })
     const result = await run(sql, params)
     const responseBody = buildListResponse(result.rows as Record<string, unknown>[])
 

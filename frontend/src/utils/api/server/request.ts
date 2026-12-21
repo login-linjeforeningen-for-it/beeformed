@@ -17,7 +17,7 @@ export default async function apiRequest<T = unknown>({ method, path, options, d
     const isFormData = data instanceof FormData
 
     const headers: Record<string, string> = {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${token}`
     }
 
     if (data && !isFormData) {
@@ -32,7 +32,7 @@ export default async function apiRequest<T = unknown>({ method, path, options, d
         headers,
         ...options,
         signal: controller.signal,
-        body: data ? isFormData ? data : JSON.stringify(data) : undefined
+        body: data ? (isFormData ? data : JSON.stringify(data)) : undefined
     }
 
     try {
@@ -47,7 +47,6 @@ export default async function apiRequest<T = unknown>({ method, path, options, d
 
         const data = await response.json()
         return data
-
     } catch (error: unknown) {
         clearTimeout(timeoutId)
 

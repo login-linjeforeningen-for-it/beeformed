@@ -55,14 +55,7 @@ export default function CreateTemplateButton() {
 
     return (
         <div className='space-y-4'>
-            <Input
-                name='title'
-                type='text'
-                label='Title'
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-            />
+            <Input name='title' type='text' label='Title' value={title} onChange={(e) => setTitle(e.target.value)} required />
 
             <Button
                 text={loading ? 'Creating...' : 'Create Template'}

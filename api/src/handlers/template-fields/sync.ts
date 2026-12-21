@@ -8,7 +8,7 @@ export default async function syncTemplateFields(
     req: AuthenticatedRequest<{ Params: IdParams; Body: BulkTemplateFieldOperation[] }>,
     res: FastifyReply
 ) {
-    const results = await runInTransaction(client =>
+    const results = await runInTransaction((client) =>
         executeBulkFieldOps(client, req.body, req.params.id, {
             entityIdKey: 'template_id',
             entityType: 'template',

@@ -53,8 +53,14 @@ export async function executeBulkFieldOps(
             case 'update': {
                 const updateSql = await loadSQL(`${sqlDir}/update.sql`)
                 const result = await client.query(updateSql, [
-                    op.id, op.data.field_type, op.data.title, op.data.description ?? null,
-                    op.data.required, op.data.options || null, op.data.field_order, routeId
+                    op.id,
+                    op.data.field_type,
+                    op.data.title,
+                    op.data.description ?? null,
+                    op.data.required,
+                    op.data.options || null,
+                    op.data.field_order,
+                    routeId
                 ])
                 if (!result.rows[0]) throw new HttpError(404, `Field not found on this ${entityType}`)
                 results.updated.push(result.rows[0])
@@ -67,8 +73,13 @@ export async function executeBulkFieldOps(
                 }
                 const createSql = await loadSQL(`${sqlDir}/insert.sql`)
                 const result = await client.query(createSql, [
-                    routeId, op.data.field_type, op.data.title, op.data.description ?? null,
-                    op.data.required, op.data.options || null, op.data.field_order
+                    routeId,
+                    op.data.field_type,
+                    op.data.title,
+                    op.data.description ?? null,
+                    op.data.required,
+                    op.data.options || null,
+                    op.data.field_order
                 ])
                 results.created.push(result.rows[0])
                 break

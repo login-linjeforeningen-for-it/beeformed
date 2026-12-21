@@ -6,10 +6,7 @@ import { loadSQL } from '#utils/db/sql.ts'
 
 const updateSql = await loadSQL('templates/update.sql')
 
-export default async function updateTemplate(
-    req: AuthenticatedRequest<{ Params: IdParams; Body: UpdateTemplateBody }>,
-    res: FastifyReply
-) {
+export default async function updateTemplate(req: AuthenticatedRequest<{ Params: IdParams; Body: UpdateTemplateBody }>, res: FastifyReply) {
     const body = req.body
 
     const result = await run(updateSql, [
@@ -20,7 +17,7 @@ export default async function updateTemplate(
         body.anonymous_submissions || false,
         body.limit ?? null,
         body.waitlist || false,
-        body.multiple_submissions || false,
+        body.multiple_submissions || false
     ])
 
     if (result.rows.length === 0) throw new HttpError(404, 'Template not found')

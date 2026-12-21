@@ -41,7 +41,7 @@ export default async function apiRequestClient<T = unknown>({ method, path, opti
     const isFormData = data instanceof FormData
 
     const headers: Record<string, string> = {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${token}`
     }
 
     if (data && !isFormData) {
@@ -80,10 +80,10 @@ export default async function apiRequestClient<T = unknown>({ method, path, opti
 
         const contentType = response.headers.get('content-type') || ''
         if (contentType.includes('application/json')) {
-            return await response.json() as T
+            return (await response.json()) as T
         }
 
-        return await response.text() as T
+        return (await response.text()) as T
     } catch (error: unknown) {
         clearTimeout(timeoutId)
 

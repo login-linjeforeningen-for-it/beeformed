@@ -58,11 +58,7 @@ export async function handlePermissionGrant(
     }
 }
 
-export async function handlePermissionGet(
-    req: AuthenticatedRequest<{ Params: IdParams }>,
-    res: FastifyReply,
-    sqlPath: string
-) {
+export async function handlePermissionGet(req: AuthenticatedRequest<{ Params: IdParams }>, res: FastifyReply, sqlPath: string) {
     const sql = await loadSQL(sqlPath)
     const result = await run(sql, [req.params.id])
     return res.send(buildListResponse(result.rows as Record<string, unknown>[]))

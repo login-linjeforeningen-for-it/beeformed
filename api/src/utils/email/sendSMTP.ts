@@ -51,19 +51,21 @@ export type EmailPayloadMap = {
 const MAX_RETRIES = 4
 const CLAIM_LOCK_MINUTES = 5
 
-const transporter = config.DISABLE_SMTP ? null : nodemailer.createTransport({
-    name: config.SMTP_NAME,
-    host: config.SMTP_HOST,
-    port: Number(config.SMTP_PORT),
-    secure: config.SMTP_SECURE,
-    pool: true,
-    ...(config.SMTP_USER && config.SMTP_PASSWORD ? { auth: { user: config.SMTP_USER, pass: config.SMTP_PASSWORD } } : {})
-})
+const transporter = config.DISABLE_SMTP
+    ? null
+    : nodemailer.createTransport({
+          name: config.SMTP_NAME,
+          host: config.SMTP_HOST,
+          port: Number(config.SMTP_PORT),
+          secure: config.SMTP_SECURE,
+          pool: true,
+          ...(config.SMTP_USER && config.SMTP_PASSWORD ? { auth: { user: config.SMTP_USER, pass: config.SMTP_PASSWORD } } : {})
+      })
 
 const templateBuilders: { [T in QueuedEmailType]: (p: EmailPayloadMap[T]) => EmailTemplate | Promise<EmailTemplate> } = {
     submission: createSubmissionEmailTemplate,
     account_deletion_warning: createAccountDeletionWarningTemplate,
-    form_deletion_warning: createFormDeletionWarningTemplate,
+    form_deletion_warning: createFormDeletionWarningTemplate
 }
 
 async function dispatchEmail(type: QueuedEmailType, to: string, payload: unknown): Promise<void> {
@@ -74,10 +76,7 @@ async function dispatchEmail(type: QueuedEmailType, to: string, payload: unknown
 
 async function queueEmail(type: QueuedEmailType, to: string, payload: object): Promise<void> {
     try {
-        await run(
-            'INSERT INTO email_queue ("to", email_type, payload) VALUES ($1, $2, $3)',
-            [to, type, JSON.stringify(payload)]
-        )
+        await run('INSERT INTO email_queue ("to", email_type, payload) VALUES ($1, $2, $3)', [to, type, JSON.stringify(payload)])
     } catch (err) {
         logError('Failed to queue email in database', { event: 'email.queue.enqueue_failed', error: err })
     }

@@ -23,30 +23,11 @@ export default function Navbar() {
             logoutPath={config.authPath.logout}
             theme={'dark'}
         >
-            <NavItem
-                href='/profile'
-            >
-                Profile
-            </NavItem>
-            <NavItem
-                href='/forms'
-            >
-                Forms
-            </NavItem>
-            <NavItem
-                href='/templates'
-            >
-                Templates
-            </NavItem>
-            <NavItem
-                href='/submissions'
-            >
-                Submissions
-            </NavItem>
-            <NavItem
-                href={config.url.login}
-                external
-            >
+            <NavItem href='/profile'>Profile</NavItem>
+            <NavItem href='/forms'>Forms</NavItem>
+            <NavItem href='/templates'>Templates</NavItem>
+            <NavItem href='/submissions'>Submissions</NavItem>
+            <NavItem href={config.url.login} external>
                 Login
             </NavItem>
         </NavBar>

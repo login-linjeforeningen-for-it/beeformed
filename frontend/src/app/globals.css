@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/typography";
+@plugin '@tailwindcss/typography';
 
 @theme {
     --color-login: #fd8738;
@@ -17,44 +17,44 @@
     --color-login-50: #ededed;
 
     --breakpoint-100px: 100px;
-	--breakpoint-200px: 200px;
-	--breakpoint-300px: 300px;
-	--breakpoint-432px: 432px;
-	--breakpoint-350px: 350px;
-	--breakpoint-400px: 400px;
-	--breakpoint-450px: 450px;
-	--breakpoint-500px: 500px;
-	--breakpoint-600px: 600px;
-	--breakpoint-700px: 700px;
-	--breakpoint-800px: 800px;
-	--breakpoint-900px: 900px;
-	--breakpoint-1000px: 1000px;
-	--breakpoint-1200px: 1200px;
+    --breakpoint-200px: 200px;
+    --breakpoint-300px: 300px;
+    --breakpoint-432px: 432px;
+    --breakpoint-350px: 350px;
+    --breakpoint-400px: 400px;
+    --breakpoint-450px: 450px;
+    --breakpoint-500px: 500px;
+    --breakpoint-600px: 600px;
+    --breakpoint-700px: 700px;
+    --breakpoint-800px: 800px;
+    --breakpoint-900px: 900px;
+    --breakpoint-1000px: 1000px;
+    --breakpoint-1200px: 1200px;
 
-	/* Safe Area Insets */
-	--safe-area-inset-top: env(safe-area-inset-top, 0px);
-	--safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-	--safe-area-inset-left: env(safe-area-inset-left, 0px);
-	--safe-area-inset-right: env(safe-area-inset-right, 0px);
+    /* Safe Area Insets */
+    --safe-area-inset-top: env(safe-area-inset-top, 0px);
+    --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-inset-left: env(safe-area-inset-left, 0px);
+    --safe-area-inset-right: env(safe-area-inset-right, 0px);
 }
 
 @utility prose-login {
-  --tw-prose-body: var(--color-login-75);
-  --tw-prose-headings: var(--color-login-50);
-  --tw-prose-lead: var(--color-login-100);
-  --tw-prose-links: var(--color-login);
-  --tw-prose-bold: var(--color-login-50);
-  --tw-prose-counters: var(--color-login-50);
-  --tw-prose-bullets: var(--color-login-50);
-  --tw-prose-hr: var(--color-login-50);
-  --tw-prose-quotes: var(--color-login-75);
-  --tw-prose-quote-borders: var(--color-login);
-  --tw-prose-captions: var(--color-login-75);
-  --tw-prose-code: var(--color-login-75);
-  --tw-prose-pre-code: var(--color-login-75);
-  --tw-prose-pre-bg: rgb(0 0 0 / 50%);
-  --tw-prose-th-borders: var(--color-login-50);
-  --tw-prose-td-borders: var(--color-login-100);
+    --tw-prose-body: var(--color-login-75);
+    --tw-prose-headings: var(--color-login-50);
+    --tw-prose-lead: var(--color-login-100);
+    --tw-prose-links: var(--color-login);
+    --tw-prose-bold: var(--color-login-50);
+    --tw-prose-counters: var(--color-login-50);
+    --tw-prose-bullets: var(--color-login-50);
+    --tw-prose-hr: var(--color-login-50);
+    --tw-prose-quotes: var(--color-login-75);
+    --tw-prose-quote-borders: var(--color-login);
+    --tw-prose-captions: var(--color-login-75);
+    --tw-prose-code: var(--color-login-75);
+    --tw-prose-pre-code: var(--color-login-75);
+    --tw-prose-pre-bg: rgb(0 0 0 / 50%);
+    --tw-prose-th-borders: var(--color-login-50);
+    --tw-prose-td-borders: var(--color-login-100);
 }
 
 .dark {
@@ -111,7 +111,6 @@ a {
     touch-action: manipulation;
 }
 
-
 @utility page-container {
     display: grid;
     grid-template-columns: 1fr 1rem minmax(0, 72rem) 1rem 1fr;
@@ -130,7 +129,7 @@ a {
     font-weight: 600;
     font-size: 1.6rem;
     margin: 1rem 0;
-    padding: .3em 0;
+    padding: 0.3em 0;
     padding-left: 0px;
     line-height: 1.2em;
 
@@ -143,16 +142,16 @@ a {
             padding-left: 1.5rem;
             font-size: 3.5rem;
             z-index: -1;
-            content: "";
-            border-width: .7rem;
+            content: '';
+            border-width: 0.7rem;
             border-color: var(--color-login-500);
             z-index: 2;
             border-style: solid none none solid;
             width: 2.6rem;
             height: 2.6rem;
-            margin-top: -.8rem;
+            margin-top: -0.8rem;
             margin-left: -1.5rem;
-            transition: all .1s;
+            transition: all 0.1s;
             position: absolute;
         }
     }
@@ -160,11 +159,11 @@ a {
 
 @utility highlighted-section {
     line-height: 1.8rem;
-    border-left: .3rem solid var(--color-login);
+    border-left: 0.3rem solid var(--color-login);
     max-width: 50rem;
     margin-top: 1.2rem;
     margin-bottom: 1.2rem;
-    padding: .5rem 0 .5rem 1rem;
+    padding: 0.5rem 0 0.5rem 1rem;
     font-size: 1.2rem;
     font-weight: 500;
 }
@@ -193,8 +192,12 @@ a {
 }
 
 @keyframes scan-move {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(300%); }
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(300%);
+    }
 }
 
 .animate-scan-move {

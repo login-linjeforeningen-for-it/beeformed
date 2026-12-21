@@ -17,16 +17,15 @@ export default async function Page({ params, searchParams }: PageProps) {
     const filters = await searchParams
 
     const slugs = param.slug
-    const type = slugs && (Array.isArray(slugs) ? slugs[0] : slugs) || 'forms'
+    const type = (slugs && (Array.isArray(slugs) ? slugs[0] : slugs)) || 'forms'
 
     const search = typeof filters.q === 'string' ? filters.q : ''
     const page = typeof filters.page === 'string' ? Number(filters.page) : 1
     const limit = 14
     const offset = (page - 1) * limit
     const orderBy = typeof filters.column === 'string' ? filters.column : 'updated_at'
-    const sort: 'asc' | 'desc' = typeof filters.order === 'string' && (filters.order === 'asc' || filters.order === 'desc')
-        ? filters.order
-        : 'desc'
+    const sort: 'asc' | 'desc' =
+        typeof filters.order === 'string' && (filters.order === 'asc' || filters.order === 'desc') ? filters.order : 'desc'
 
     const filter = {
         search,
@@ -60,29 +59,24 @@ export default async function Page({ params, searchParams }: PageProps) {
                     style={{ viewTransitionName: 'list-controls' }}
                 >
                     <div className='w-full md:w-auto'>
-                        <SearchInput
-                            placeholder='Search forms...'
-                            variant='minimal'
-                        />
+                        <SearchInput placeholder='Search forms...' variant='minimal' />
                     </div>
-                    { type === 'forms' &&
+                    {type === 'forms' && (
                         <Link
                             href='/forms/create'
                             aria-label='Create form'
-                            className='hidden items-center rounded p-2 transition-colors hover:bg-login-600 md:flex'
+                            className='hover:bg-login-600 hidden items-center rounded p-2 transition-colors md:flex'
                         >
                             <Plus className='inline-block size-6' />
-                        </Link> }
+                        </Link>
+                    )}
                 </div>
 
                 <div className='flex min-h-0 flex-1 flex-col'>
-                    <FormsTable
-                        data={forms.data}
-                        totalRows={totalItems}
-                    />
+                    <FormsTable data={forms.data} totalRows={totalItems} />
                 </div>
             </div>
-            { type === 'forms' && <FAB href='/forms/create' label='Create Form' /> }
+            {type === 'forms' && <FAB href='/forms/create' label='Create Form' />}
         </PageContainer>
     )
 }

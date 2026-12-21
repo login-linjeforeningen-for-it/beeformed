@@ -10,12 +10,5 @@ export default function ShareButton({ slug }: { slug: string }) {
         toast.success('Form link copied to clipboard!')
     }
 
-    return (
-        <Button
-            text='Share'
-            icon={<Share className='size-4' />}
-            onClick={handleShare}
-            variant='secondary'
-        />
-    )
+    return <Button text='Share' icon={<Share className='size-4' />} onClick={handleShare} variant='secondary' />
 }

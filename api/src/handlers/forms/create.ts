@@ -7,10 +7,7 @@ import { validatePublicationWindow } from '#utils/validators.ts'
 
 const insertSql = await loadSQL('forms/insert.sql')
 
-export default async function createForm(
-    req: AuthenticatedRequest<{ Body: CreateOrUpdateFormBody }>,
-    res: FastifyReply
-) {
+export default async function createForm(req: AuthenticatedRequest<{ Body: CreateOrUpdateFormBody }>, res: FastifyReply) {
     const body = req.body
 
     const { publishedAt, expiresAt } = validatePublicationWindow(body.published_at, body.expires_at, {

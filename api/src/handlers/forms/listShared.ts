@@ -13,19 +13,14 @@ const ORDER_MAP: Record<string, string> = {
     published_at: 'published_at'
 }
 
-export default async function listSharedForms(
-    req: AuthenticatedRequest<{ Querystring: ListQuerystring }>,
-    res: FastifyReply
-) {
+export default async function listSharedForms(req: AuthenticatedRequest<{ Querystring: ListQuerystring }>, res: FastifyReply) {
     const orderBy = req.query.order_by || 'created_at'
     if (!ORDER_MAP[orderBy]) throw new HttpError(400, 'Invalid order_by parameter')
 
-    const { sql, params } = await buildFilteredQuery(
-        'forms/selectShared.sql',
-        [req.user.id, req.user.groups],
-        req.query,
-        { searchFields: ['title', 'description'], orderField: ORDER_MAP[orderBy] }
-    )
+    const { sql, params } = await buildFilteredQuery('forms/selectShared.sql', [req.user.id, req.user.groups], req.query, {
+        searchFields: ['title', 'description'],
+        orderField: ORDER_MAP[orderBy]
+    })
 
     const result = await run(sql, params)
     return res.send(buildListResponse(result.rows as Record<string, unknown>[]))

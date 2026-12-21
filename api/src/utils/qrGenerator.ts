@@ -20,10 +20,7 @@ export async function generateQRCodeImage({ data }: { data: string }): Promise<G
             }
         }
 
-        const [pngBuffer, pngDataUrl] = await Promise.all([
-            QRCode.toBuffer(data, options),
-            QRCode.toDataURL(data, options)
-        ])
+        const [pngBuffer, pngDataUrl] = await Promise.all([QRCode.toBuffer(data, options), QRCode.toDataURL(data, options)])
 
         return {
             pngBuffer,

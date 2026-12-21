@@ -4,8 +4,9 @@ import { appendEmailFooter, buildWarningCard, renderEmailLayout } from './templa
 export function createAccountDeletionWarningTemplate(content: AccountDeletionWarningEmailContent): EmailTemplate {
     const name = content.name?.trim() || 'there'
     const subject = 'Account deletion warning'
-    const message = 'Your forms account has been inactive for almost 6 months and is scheduled '
-        + `for automatic deletion in ${content.warningDays} days.`
+    const message =
+        'Your forms account has been inactive for almost 6 months and is scheduled ' +
+        `for automatic deletion in ${content.warningDays} days.`
 
     return {
         subject,
@@ -13,7 +14,8 @@ export function createAccountDeletionWarningTemplate(content: AccountDeletionWar
             title: subject,
             preheader: message,
             header: 'Account Deletion Warning',
-            body: buildWarningCard(content.name,
+            body: buildWarningCard(
+                content.name,
                 Bun.escapeHTML(message),
                 'To keep your account, sign in before the deletion date.',
                 'If you no longer need the account, no action is required.'
@@ -22,10 +24,13 @@ export function createAccountDeletionWarningTemplate(content: AccountDeletionWar
             actionText: 'Open BeeFormed'
         }),
         text: appendEmailFooter([
-            `Hi ${name},`, '',
+            `Hi ${name},`,
+            '',
             message,
-            'To keep your account, sign in before the deletion date.', '',
-            `Sign in here: ${content.actionUrl}`, '',
+            'To keep your account, sign in before the deletion date.',
+            '',
+            `Sign in here: ${content.actionUrl}`,
+            '',
             'If you no longer need the account, no action is required.'
         ])
     }

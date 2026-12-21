@@ -1,11 +1,7 @@
 import cors from '@fastify/cors'
 import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
-import {
-    serializerCompiler,
-    validatorCompiler,
-    hasZodFastifySchemaValidationErrors
-} from 'fastify-type-provider-zod'
+import { serializerCompiler, validatorCompiler, hasZodFastifySchemaValidationErrors } from 'fastify-type-provider-zod'
 import config from '#constants'
 import apiRoutes from './routes.ts'
 import getFavicon from './handlers/favicon/get.ts'
@@ -42,9 +38,7 @@ fastify.setSerializerCompiler(serializerCompiler)
 fastify.setErrorHandler((error, req, reply) => {
     if (hasZodFastifySchemaValidationErrors(error)) {
         return reply.status(400).send({
-            error: error.validation
-                .map(issue => issue.message)
-                .join('; ')
+            error: error.validation.map((issue) => issue.message).join('; ')
         })
     }
 

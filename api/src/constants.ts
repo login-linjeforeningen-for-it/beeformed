@@ -1,24 +1,10 @@
 import { envLoad } from 'utilbee'
 
-envLoad({path: ['.env', '../.env']})
+envLoad({ path: ['.env', '../.env'] })
 
-const requiredEnvironmentVariables = [
-    'AUTH_URL',
-    'DB',
-    'DB_USER',
-    'DB_HOST',
-    'DB_PASSWORD',
-    'DB_PORT',
-    'FRONTEND_URL'
-]
+const requiredEnvironmentVariables = ['AUTH_URL', 'DB', 'DB_USER', 'DB_HOST', 'DB_PASSWORD', 'DB_PORT', 'FRONTEND_URL']
 
-const smtpVariables = [
-    'SMTP_HOST',
-    'SMTP_PORT',
-    'SMTP_SECURE',
-    'SMTP_FROM',
-    'SMTP_NAME'
-]
+const smtpVariables = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_SECURE', 'SMTP_FROM', 'SMTP_NAME']
 
 const disableSMTP = process.env.DISABLE_SMTP === 'true'
 
@@ -26,16 +12,12 @@ if (!disableSMTP) {
     requiredEnvironmentVariables.push(...smtpVariables)
 }
 
-const missingVariables = requiredEnvironmentVariables.filter(
-    (key) => !process.env[key]
-)
+const missingVariables = requiredEnvironmentVariables.filter((key) => !process.env[key])
 
 if (missingVariables.length > 0) {
     throw new Error(
         'Missing essential environment variables:\n' +
-            missingVariables
-                .map((key) => `${key}: ${process.env[key] || 'undefined'}`)
-                .join('\n')
+            missingVariables.map((key) => `${key}: ${process.env[key] || 'undefined'}`).join('\n')
     )
 }
 

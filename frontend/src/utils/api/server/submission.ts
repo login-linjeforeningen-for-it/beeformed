@@ -30,9 +30,7 @@ export async function getSubmission(submissionId: string, formId?: string): Prom
     return apiRequest({ method: 'GET', path })
 }
 
-export async function getUserSubmissions(
-    { search, offset, limit, orderBy, sort }: FilterProps = {}
-): Promise<GetSubmissionsProps> {
+export async function getUserSubmissions({ search, offset, limit, orderBy, sort }: FilterProps = {}): Promise<GetSubmissionsProps> {
     const queryParts = new URLSearchParams()
     if (search) queryParts.append('search', String(search))
     if (limit) queryParts.append('limit', String(limit))

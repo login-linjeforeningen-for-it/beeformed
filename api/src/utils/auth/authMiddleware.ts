@@ -10,8 +10,7 @@ export type AuthUser = {
     groups: string[]
 }
 
-export type AuthenticatedRequest<T extends RouteGenericInterface = RouteGenericInterface> =
-    FastifyRequest<T> & { user: AuthUser }
+export type AuthenticatedRequest<T extends RouteGenericInterface = RouteGenericInterface> = FastifyRequest<T> & { user: AuthUser }
 
 declare module 'fastify' {
     interface FastifyRequest {

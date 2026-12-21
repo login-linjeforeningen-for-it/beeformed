@@ -32,8 +32,7 @@ export default function BottomNav() {
 
     return (
         <nav
-            className='fixed inset-x-0 bottom-0 z-50 border-t border-login-700 bg-login-900
-            px-2 pt-2 pb-[calc(0.5rem+var(--safe-area-inset-bottom))] md:hidden'
+            className='border-login-700 bg-login-900 fixed inset-x-0 bottom-0 z-50 border-t px-2 pt-2 pb-[calc(0.5rem+var(--safe-area-inset-bottom))] md:hidden'
             style={{ viewTransitionName: 'bottom-nav' }}
         >
             <div className='mx-auto flex max-w-lg items-center justify-around'>
@@ -50,9 +49,7 @@ export default function BottomNav() {
                             }`}
                         >
                             <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
-                            <span className='text-[10px] font-medium tracking-wider uppercase'>
-                                {item.label}
-                            </span>
+                            <span className='text-[10px] font-medium tracking-wider uppercase'>{item.label}</span>
                         </Link>
                     )
                 })}

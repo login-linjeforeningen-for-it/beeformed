@@ -5,13 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Table, MenuButton, ConfirmPopup, toast } from 'uibee/components'
 import { Edit, Trash, Settings, Shield, List, QrCode, Share, Copy, FilePlus2 } from 'lucide-react'
 import FormActionModal, { type ModalMode } from './form-action-modal'
-import {
-    deleteForm,
-    duplicateForm,
-    createTemplateFromForm,
-    createFormFromTemplate,
-    deleteTemplate
-} from '@utils/api/client'
+import { deleteForm, duplicateForm, createTemplateFromForm, createFormFromTemplate, deleteTemplate } from '@utils/api/client'
 import { toDateTimeLocal, formatDateTime } from '@utils/dateTime'
 
 type FormsTableProps = {
@@ -82,7 +76,7 @@ export default function FormsTable({ data, resourceType = 'form', totalRows }: F
                 initialTitle: title,
                 initialSlug: `${slug}-copy`,
                 initialPublishedAt: toDateTimeLocal(now),
-                initialExpiresAt: toDateTimeLocal(new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)),
+                initialExpiresAt: toDateTimeLocal(new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000))
             })
         },
         createTemplate: (id: string, title: string, slug: string) => {
@@ -96,7 +90,7 @@ export default function FormsTable({ data, resourceType = 'form', totalRows }: F
                 initialTitle: title,
                 initialSlug: `${slug}-copy`,
                 initialPublishedAt: toDateTimeLocal(now),
-                initialExpiresAt: toDateTimeLocal(new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)),
+                initialExpiresAt: toDateTimeLocal(new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000))
             })
         },
         share: (slug: string) => {
@@ -134,7 +128,7 @@ export default function FormsTable({ data, resourceType = 'form', totalRows }: F
                 className='flex-1'
                 columns={[
                     { key: 'title', sortable: true },
-                    { key: 'created_at', sortable: true, render: (v) => formatDateTime(v as string) },
+                    { key: 'created_at', sortable: true, render: (v) => formatDateTime(v as string) }
                 ]}
                 idKey='id'
                 menuItems={renderMenuItems}
@@ -171,40 +165,11 @@ export default function FormsTable({ data, resourceType = 'form', totalRows }: F
         const formItem = item as GetFormProps
         return (
             <>
-                <MenuButton
-                    icon={<Edit />}
-                    text='Edit'
-                    hotKey='E'
-                    onClick={() => actions.edit(id)}
-                />
-                <MenuButton
-                    icon={<Settings />}
-                    text='Settings'
-                    hotKey='S'
-                    onClick={() => actions.settings(id)}
-                />
-                <MenuButton
-                    icon={<Shield />}
-                    text='Permissions'
-                    hotKey='P'
-                    onClick={() => actions.permissions(id)}
-                />
-                {!isTemplate && (
-                    <MenuButton
-                        icon={<List />}
-                        text='Submissions'
-                        hotKey='L'
-                        onClick={() => actions.submissions(id)}
-                    />
-                )}
-                {!isTemplate && (
-                    <MenuButton
-                        icon={<QrCode />}
-                        text='Scanner'
-                        hotKey='Q'
-                        onClick={() => actions.scanner(id)}
-                    />
-                )}
+                <MenuButton icon={<Edit />} text='Edit' hotKey='E' onClick={() => actions.edit(id)} />
+                <MenuButton icon={<Settings />} text='Settings' hotKey='S' onClick={() => actions.settings(id)} />
+                <MenuButton icon={<Shield />} text='Permissions' hotKey='P' onClick={() => actions.permissions(id)} />
+                {!isTemplate && <MenuButton icon={<List />} text='Submissions' hotKey='L' onClick={() => actions.submissions(id)} />}
+                {!isTemplate && <MenuButton icon={<QrCode />} text='Scanner' hotKey='Q' onClick={() => actions.scanner(id)} />}
                 {!isTemplate && (
                     <MenuButton
                         icon={<Copy />}
@@ -229,19 +194,12 @@ export default function FormsTable({ data, resourceType = 'form', totalRows }: F
                         onClick={() => actions.useTemplate(id, (item as GetTemplateProps).title, (item as GetTemplateProps).slug)}
                     />
                 )}
-                {!isTemplate && (
-                    <MenuButton
-                        icon={<Share />}
-                        text='Share'
-                        hotKey='C'
-                        onClick={() => actions.share(formItem.slug)}
-                    />
-                )}
+                {!isTemplate && <MenuButton icon={<Share />} text='Share' hotKey='C' onClick={() => actions.share(formItem.slug)} />}
                 <MenuButton
                     icon={<Trash />}
                     text='Delete'
                     hotKey='D'
-                    onClick={() => isTemplate ? actions.deleteTemplate(id) : actions.delete(id)}
+                    onClick={() => (isTemplate ? actions.deleteTemplate(id) : actions.delete(id))}
                     className='text-red-400'
                 />
             </>

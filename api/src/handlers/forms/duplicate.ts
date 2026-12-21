@@ -10,10 +10,7 @@ const createFormSql = await loadSQL('forms/insert.sql')
 const copyFieldsSql = await loadSQL('form-fields/copyByFormId.sql')
 const checkSlugSql = await loadSQL('forms/checkSlug.sql')
 
-export default async function duplicateForm(
-    req: AuthenticatedRequest<{ Params: IdParams; Body: DuplicateFormBody }>,
-    res: FastifyReply
-) {
+export default async function duplicateForm(req: AuthenticatedRequest<{ Params: IdParams; Body: DuplicateFormBody }>, res: FastifyReply) {
     const { publishedAt, expiresAt } = validatePublicationWindow(req.body.published_at, req.body.expires_at)
 
     const duplicatedForm = await runInTransaction(async (client) => {
@@ -25,8 +22,16 @@ export default async function duplicateForm(
         if (existing.rows[0].exists) throw new HttpError(409, 'Slug is already in use')
 
         const createResult = await client.query(createFormSql, [
-            req.user.id, req.body.slug, req.body.title, source.description, source.anonymous_submissions,
-            source.limit, source.waitlist, source.multiple_submissions, publishedAt, expiresAt
+            req.user.id,
+            req.body.slug,
+            req.body.title,
+            source.description,
+            source.anonymous_submissions,
+            source.limit,
+            source.waitlist,
+            source.multiple_submissions,
+            publishedAt,
+            expiresAt
         ])
         const createdForm = createResult.rows[0]
 

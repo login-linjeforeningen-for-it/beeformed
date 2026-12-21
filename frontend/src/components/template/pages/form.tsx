@@ -16,7 +16,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
         anonymous_submissions: template?.anonymous_submissions || false,
         limit: template?.limit ? String(template.limit) : '',
         waitlist: template?.waitlist || false,
-        multiple_submissions: template?.multiple_submissions || false,
+        multiple_submissions: template?.multiple_submissions || false
     })
 
     async function handleSubmit(e: React.FormEvent) {
@@ -55,8 +55,8 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
         <div className='w-full max-w-2xl'>
             <form onSubmit={handleSubmit} className='space-y-8'>
                 <div className='space-y-4'>
-                    <div className='flex items-center space-x-2 border-b border-login-500 pb-2 text-login-100'>
-                        <FileText className='size-5 text-login-100' />
+                    <div className='border-login-500 text-login-100 flex items-center space-x-2 border-b pb-2'>
+                        <FileText className='text-login-100 size-5' />
                         <h3 className='text-lg font-medium'>General Details</h3>
                     </div>
 
@@ -66,7 +66,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             type='text'
                             label='Title'
                             value={templateData.title}
-                            onChange={(e) => setTemplateData(prev => ({ ...prev, title: e.target.value }))}
+                            onChange={(e) => setTemplateData((prev) => ({ ...prev, title: e.target.value }))}
                             required
                         />
 
@@ -74,7 +74,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             name='description'
                             label='Description'
                             value={templateData.description}
-                            onChange={(e) => setTemplateData(prev => ({ ...prev, description: e.target.value }))}
+                            onChange={(e) => setTemplateData((prev) => ({ ...prev, description: e.target.value }))}
                             rows={5}
                             type='markdown'
                         />
@@ -86,7 +86,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             value={templateData.slug}
                             onChange={(e) => {
                                 const value = e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, '')
-                                setTemplateData(prev => ({ ...prev, slug: value }))
+                                setTemplateData((prev) => ({ ...prev, slug: value }))
                             }}
                             required
                         />
@@ -94,8 +94,8 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                 </div>
 
                 <div className='space-y-4'>
-                    <div className='flex items-center space-x-2 border-b border-login-500 pb-2 text-login-100'>
-                        <Settings className='size-5 text-login-100' />
+                    <div className='border-login-500 text-login-100 flex items-center space-x-2 border-b pb-2'>
+                        <Settings className='text-login-100 size-5' />
                         <h3 className='text-lg font-medium'>Configuration</h3>
                     </div>
 
@@ -104,11 +104,13 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             name='anonymous_submissions'
                             label='Allow anonymous submissions'
                             checked={templateData.anonymous_submissions}
-                            onChange={(e) => setTemplateData(prev => ({
-                                ...prev,
-                                anonymous_submissions: e.target.checked,
-                                ...(e.target.checked && { waitlist: false })
-                            }))}
+                            onChange={(e) =>
+                                setTemplateData((prev) => ({
+                                    ...prev,
+                                    anonymous_submissions: e.target.checked,
+                                    ...(e.target.checked && { waitlist: false })
+                                }))
+                            }
                         />
 
                         <Switch
@@ -116,7 +118,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             label='Allow multiple submissions per user'
                             disabled={templateData.anonymous_submissions}
                             checked={templateData.anonymous_submissions ? true : templateData.multiple_submissions}
-                            onChange={(e) => setTemplateData(prev => ({ ...prev, multiple_submissions: e.target.checked }))}
+                            onChange={(e) => setTemplateData((prev) => ({ ...prev, multiple_submissions: e.target.checked }))}
                         />
 
                         <div className='pt-2'>
@@ -125,7 +127,7 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                                 type='number'
                                 label='Submission limit'
                                 value={templateData.limit}
-                                onChange={(e) => setTemplateData(prev => ({ ...prev, limit: e.target.value }))}
+                                onChange={(e) => setTemplateData((prev) => ({ ...prev, limit: e.target.value }))}
                                 placeholder='Unlimited'
                             />
                         </div>
@@ -135,14 +137,14 @@ export default function EditTemplatePage({ template }: { template?: GetTemplateP
                             label='Enable waitlist when full'
                             checked={templateData.waitlist}
                             disabled={templateData.anonymous_submissions || templateData.limit === '' || parseInt(templateData.limit) <= 0}
-                            onChange={(e) => setTemplateData(prev => ({ ...prev, waitlist: e.target.checked }))}
+                            onChange={(e) => setTemplateData((prev) => ({ ...prev, waitlist: e.target.checked }))}
                         />
                     </div>
                 </div>
 
-                <div className='mt-8 flex flex-col gap-3 border-t border-login-500 pt-6 sm:flex-row'>
+                <div className='border-login-500 mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row'>
                     <Button
-                        text={loading ? (template ? 'Updating...' : 'Creating...') : (template ? 'Update Template' : 'Create Template')}
+                        text={loading ? (template ? 'Updating...' : 'Creating...') : template ? 'Update Template' : 'Create Template'}
                         type='submit'
                         disabled={loading || !templateData.title.trim()}
                         variant='primary'

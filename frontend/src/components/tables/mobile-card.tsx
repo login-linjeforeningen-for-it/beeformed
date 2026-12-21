@@ -20,19 +20,15 @@ export default function MobileCard({ title, subtitle, status, details, actions, 
         yellow: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
         gray: 'bg-login-600 text-login-100 border-login-500',
         red: 'bg-red-500/10 text-red-400 border-red-500/20',
-        blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+        blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20'
     }
 
     return (
-        <div
-            onClick={onClick}
-            className={`mb-3 card p-4 transition-colors active:bg-login-500 ${
-                onClick ? 'cursor-pointer' : ''}`}
-        >
+        <div onClick={onClick} className={`card active:bg-login-500 mb-3 p-4 transition-colors ${onClick ? 'cursor-pointer' : ''}`}>
             <div className='mb-3 flex items-start justify-between'>
                 <div className='min-w-0 flex-1'>
-                    <h3 className='truncate text-lg font-semibold text-login-50'>{title}</h3>
-                    {subtitle && <p className='truncate text-sm text-login-100'>{subtitle}</p>}
+                    <h3 className='text-login-50 truncate text-lg font-semibold'>{title}</h3>
+                    {subtitle && <p className='text-login-100 truncate text-sm'>{subtitle}</p>}
                 </div>
                 {actions && (
                     <div className='ml-2 flex items-center' onClick={(e) => e.stopPropagation()}>
@@ -46,13 +42,16 @@ export default function MobileCard({ title, subtitle, status, details, actions, 
                     {details?.map((detail, i) => (
                         <div key={i} className='flex gap-2 text-xs'>
                             <span className='text-login-200'>{detail.label}:</span>
-                            <span className='font-medium text-login-50'>{detail.value}</span>
+                            <span className='text-login-50 font-medium'>{detail.value}</span>
                         </div>
                     ))}
                 </div>
                 {status && (
-                    <span className={`rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase ${
-                        statusColors[status.color || 'gray']}`}>
+                    <span
+                        className={`rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase ${
+                            statusColors[status.color || 'gray']
+                        }`}
+                    >
                         {status.label}
                     </span>
                 )}

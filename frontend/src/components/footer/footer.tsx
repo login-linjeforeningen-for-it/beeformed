@@ -26,15 +26,19 @@ export default function SiteFooter() {
                         />
                     </a>
                 ),
-                label: loginSponsor.label,
+                label: loginSponsor.label
             }}
             columns={[loginAddress, loginEmail(config.url.mail)]}
             socialLinks={loginSocialLinks}
             copyright={loginCopyright}
-            version={typeof config.version !== 'undefined' ? {
-                tag: config.version,
-                href: `${config.url.github}/beeformed`,
-            } : undefined}
+            version={
+                typeof config.version !== 'undefined'
+                    ? {
+                          tag: config.version,
+                          href: `${config.url.github}/beeformed`
+                      }
+                    : undefined
+            }
             lang='en'
         />
     )

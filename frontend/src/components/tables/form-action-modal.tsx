@@ -17,15 +17,15 @@ type FormActionModalProps = {
 }
 
 const TITLES: Record<ModalMode, string> = {
-    'duplicate': 'Duplicate Form',
+    duplicate: 'Duplicate Form',
     'save-as-template': 'Save as Template',
-    'use-template': 'Create Form from Template',
+    'use-template': 'Create Form from Template'
 }
 
 const SUBMIT_LABELS: Record<ModalMode, [string, string]> = {
-    'duplicate': ['Duplicate', 'Duplicating...'],
+    duplicate: ['Duplicate', 'Duplicating...'],
     'save-as-template': ['Save', 'Saving...'],
-    'use-template': ['Create', 'Creating...'],
+    'use-template': ['Create', 'Creating...']
 }
 
 export default function FormActionModal({
@@ -35,7 +35,7 @@ export default function FormActionModal({
     initialPublishedAt = '',
     initialExpiresAt = '',
     onSubmit,
-    onClose,
+    onClose
 }: FormActionModalProps) {
     const [title, setTitle] = useState(initialTitle)
     const [slug, setSlug] = useState(initialSlug)
@@ -55,7 +55,7 @@ export default function FormActionModal({
                 title,
                 slug,
                 published_at: toISOWithOffset(publishedAt),
-                expires_at: toISOWithOffset(expiresAt),
+                expires_at: toISOWithOffset(expiresAt)
             })
             onClose()
         } catch (error) {
@@ -68,14 +68,7 @@ export default function FormActionModal({
     return (
         <Modal isOpen onClose={onClose} title={TITLES[mode]} size='sm'>
             <form onSubmit={handleSubmit} className='space-y-4'>
-                <Input
-                    name='title'
-                    type='text'
-                    label='Title'
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    required
-                />
+                <Input name='title' type='text' label='Title' value={title} onChange={(e) => setTitle(e.target.value)} required />
                 <Input
                     name='slug'
                     type='text'
@@ -84,33 +77,28 @@ export default function FormActionModal({
                     onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, ''))}
                     required
                 />
-                {showDates && (<>
-                    <Input
-                        name='published_at'
-                        type='datetime-local'
-                        label='Publish date'
-                        value={publishedAt}
-                        onChange={(e) => setPublishedAt(e.target.value)}
-                        required
-                    />
-                    <Input
-                        name='expires_at'
-                        type='datetime-local'
-                        label='Expiration date'
-                        value={expiresAt}
-                        onChange={(e) => setExpiresAt(e.target.value)}
-                        required
-                    />
-                </>)}
+                {showDates && (
+                    <>
+                        <Input
+                            name='published_at'
+                            type='datetime-local'
+                            label='Publish date'
+                            value={publishedAt}
+                            onChange={(e) => setPublishedAt(e.target.value)}
+                            required
+                        />
+                        <Input
+                            name='expires_at'
+                            type='datetime-local'
+                            label='Expiration date'
+                            value={expiresAt}
+                            onChange={(e) => setExpiresAt(e.target.value)}
+                            required
+                        />
+                    </>
+                )}
                 <div className='flex gap-3 pt-2'>
-                    <Button
-                        text='Cancel'
-                        type='button'
-                        onClick={onClose}
-                        disabled={loading}
-                        variant='secondary'
-                        className='flex-1'
-                    />
+                    <Button text='Cancel' type='button' onClick={onClose} disabled={loading} variant='secondary' className='flex-1' />
                     <Button
                         text={loading ? loadingLabel : submitLabel}
                         type='submit'

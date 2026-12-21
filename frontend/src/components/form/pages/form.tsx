@@ -62,8 +62,8 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                 {form && <input type='hidden' name='id' value={form.id} />}
 
                 <div className='space-y-4'>
-                    <div className='flex items-center space-x-2 border-b border-login-500 pb-2 text-login-100'>
-                        <FileText className='size-5 text-login-100' />
+                    <div className='border-login-500 text-login-100 flex items-center space-x-2 border-b pb-2'>
+                        <FileText className='text-login-100 size-5' />
                         <h3 className='text-lg font-medium'>General Details</h3>
                     </div>
 
@@ -73,7 +73,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             type='text'
                             label='Title'
                             value={formData.title}
-                            onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
                             required
                         />
 
@@ -81,7 +81,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             name='description'
                             label='Description'
                             value={formData.description}
-                            onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
                             rows={5}
                             type='markdown'
                         />
@@ -93,7 +93,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             value={formData.slug}
                             onChange={(e) => {
                                 const value = e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, '')
-                                setFormData(prev => ({ ...prev, slug: value }))
+                                setFormData((prev) => ({ ...prev, slug: value }))
                             }}
                             required
                         />
@@ -101,8 +101,8 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                 </div>
 
                 <div className='space-y-4'>
-                    <div className='flex items-center space-x-2 border-b border-login-500 pb-2 text-login-100'>
-                        <Settings className='size-5 text-login-100' />
+                    <div className='border-login-500 text-login-100 flex items-center space-x-2 border-b pb-2'>
+                        <Settings className='text-login-100 size-5' />
                         <h3 className='text-lg font-medium'>Configuration</h3>
                     </div>
 
@@ -111,11 +111,13 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             name='anonymous_submissions'
                             label='Allow anonymous submissions'
                             checked={formData.anonymous_submissions}
-                            onChange={(e) => setFormData(prev => ({
-                                ...prev,
-                                anonymous_submissions: e.target.checked,
-                                ...(e.target.checked && { waitlist: false })
-                            }))}
+                            onChange={(e) =>
+                                setFormData((prev) => ({
+                                    ...prev,
+                                    anonymous_submissions: e.target.checked,
+                                    ...(e.target.checked && { waitlist: false })
+                                }))
+                            }
                         />
 
                         <Switch
@@ -123,7 +125,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             label='Allow multiple submissions per user'
                             disabled={formData.anonymous_submissions}
                             checked={formData.anonymous_submissions ? true : formData.multiple_submissions}
-                            onChange={(e) => setFormData(prev => ({ ...prev, multiple_submissions: e.target.checked }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, multiple_submissions: e.target.checked }))}
                         />
 
                         <div className='pt-2'>
@@ -132,7 +134,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                                 type='number'
                                 label='Submission limit'
                                 value={formData.limit}
-                                onChange={(e) => setFormData(prev => ({ ...prev, limit: e.target.value }))}
+                                onChange={(e) => setFormData((prev) => ({ ...prev, limit: e.target.value }))}
                                 placeholder='Unlimited'
                             />
                         </div>
@@ -142,15 +144,14 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             label='Enable waitlist when full'
                             checked={formData.waitlist}
                             disabled={formData.anonymous_submissions || formData.limit === '' || parseInt(formData.limit) <= 0}
-                            onChange={(e) => setFormData(prev => ({ ...prev, waitlist: e.target.checked }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, waitlist: e.target.checked }))}
                         />
-
                     </div>
                 </div>
 
                 <div className='space-y-4'>
-                    <div className='flex items-center space-x-2 border-b border-login-500 pb-2 text-login-100'>
-                        <CalendarClock className='size-5 text-login-100' />
+                    <div className='border-login-500 text-login-100 flex items-center space-x-2 border-b pb-2'>
+                        <CalendarClock className='text-login-100 size-5' />
                         <h3 className='text-lg font-medium'>Availability</h3>
                     </div>
 
@@ -160,7 +161,7 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             type='datetime-local'
                             label='Publish date'
                             value={formData.published_at}
-                            onChange={(e) => setFormData(prev => ({ ...prev, published_at: e.target.value }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, published_at: e.target.value }))}
                             required
                         />
 
@@ -169,24 +170,16 @@ export default function EditFormPage({ form }: { form?: GetFormProps }) {
                             type='datetime-local'
                             label='Expiration date'
                             value={formData.expires_at}
-                            onChange={(e) => setFormData(prev => ({ ...prev, expires_at: e.target.value }))}
+                            onChange={(e) => setFormData((prev) => ({ ...prev, expires_at: e.target.value }))}
                             required
                         />
                     </div>
                 </div>
 
-                <div className='mt-8 flex flex-row gap-3 border-t border-login-500 pt-6'>
-                    {!form && (
-                        <Button
-                            text='Cancel'
-                            type='button'
-                            onClick={() => router.back()}
-                            variant='secondary'
-                            className='flex-1'
-                        />
-                    )}
+                <div className='border-login-500 mt-8 flex flex-row gap-3 border-t pt-6'>
+                    {!form && <Button text='Cancel' type='button' onClick={() => router.back()} variant='secondary' className='flex-1' />}
                     <Button
-                        text={loading ? (form ? 'Updating...' : 'Creating...') : (form ? 'Update Form' : 'Create Form')}
+                        text={loading ? (form ? 'Updating...' : 'Creating...') : form ? 'Update Form' : 'Create Form'}
                         type='submit'
                         disabled={loading || !formData.title.trim() || !formData.published_at || !formData.expires_at}
                         variant='primary'

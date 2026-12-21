@@ -22,8 +22,15 @@ export default async function createTemplateFromForm(
         if (existing.rows[0].exists) throw new HttpError(409, 'Slug is already in use')
 
         const createResult = await client.query(createTemplateSql, [
-            req.user.id, req.params.id, req.body.slug, req.body.title, source.description, source.anonymous_submissions,
-            source.limit, source.waitlist, source.multiple_submissions
+            req.user.id,
+            req.params.id,
+            req.body.slug,
+            req.body.title,
+            source.description,
+            source.anonymous_submissions,
+            source.limit,
+            source.waitlist,
+            source.multiple_submissions
         ])
         const createdTemplate = createResult.rows[0]
 

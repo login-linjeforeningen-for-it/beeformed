@@ -12,12 +12,7 @@ export default function Confirm() {
 
     return (
         <>
-            <Button
-                text='Delete Account'
-                icon={<Trash2 className='size-4' />}
-                onClick={() => setIsOpen(true)}
-                variant='danger'
-            />
+            <Button text='Delete Account' icon={<Trash2 className='size-4' />} onClick={() => setIsOpen(true)} variant='danger' />
 
             <ConfirmPopup
                 isOpen={isOpen}
@@ -27,23 +22,19 @@ export default function Confirm() {
                     NB! This will not delete your SSO account (authentik)`}
                 confirmText='Delete'
                 cancelText='Cancel'
-                onConfirm={
-                    async () => {
-                        setIsOpen(false)
-                        try {
-                            await deleteUser()
-                            toast.success('Account deleted successfully')
-                            router.push('/')
-                        } catch (error) {
-                            toast.error(error instanceof Error ? error.message : 'An error occurred while deleting the account')
-                        }
+                onConfirm={async () => {
+                    setIsOpen(false)
+                    try {
+                        await deleteUser()
+                        toast.success('Account deleted successfully')
+                        router.push('/')
+                    } catch (error) {
+                        toast.error(error instanceof Error ? error.message : 'An error occurred while deleting the account')
                     }
-                }
-                onCancel={
-                    () => {
-                        setIsOpen(false)
-                    }
-                }
+                }}
+                onCancel={() => {
+                    setIsOpen(false)
+                }}
                 variant='danger'
             />
         </>

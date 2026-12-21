@@ -16,17 +16,8 @@ export default function SubmissionsPage({ submissions, formId }: SubmissionsPage
     return (
         <div className='flex size-full flex-col'>
             <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-                <SearchInput
-                    placeholder='Search submissions...'
-                    variant='minimal'
-                />
-                {formId && (
-                    <Button
-                        text='View All'
-                        path={`/form/${formId}/all-submissions`}
-                        variant='primary'
-                    />
-                )}
+                <SearchInput placeholder='Search submissions...' variant='minimal' />
+                {formId && <Button text='View All' path={`/form/${formId}/all-submissions`} variant='primary' />}
             </div>
             <Table
                 data={submissions.data}
@@ -44,23 +35,22 @@ export default function SubmissionsPage({ submissions, formId }: SubmissionsPage
                         label: 'Status',
                         sortable: true,
                         highlight: {
-                            'registered': 'green',
-                            'waitlisted': 'yellow',
-                            'cancelled': 'gray',
-                            'rejected': 'red'
+                            registered: 'green',
+                            waitlisted: 'yellow',
+                            cancelled: 'gray',
+                            rejected: 'red'
                         }
                     },
-                    { key: 'scanned_at', label: 'Scanned At', sortable: true,
-                        render: (v) => v ? formatDateTime(v as string) : 'Not Scanned' }
+                    {
+                        key: 'scanned_at',
+                        label: 'Scanned At',
+                        sortable: true,
+                        render: (v) => (v ? formatDateTime(v as string) : 'Not Scanned')
+                    }
                 ]}
                 redirectPath={{ path: '/submissions', key: 'id' }}
                 menuItems={(_, id) => (
-                    <MenuButton
-                        icon={<Eye />}
-                        text='View'
-                        hotKey='V'
-                        onClick={() => router.push(`/submissions/${id}`)}
-                    />
+                    <MenuButton icon={<Eye />} text='View' hotKey='V' onClick={() => router.push(`/submissions/${id}`)} />
                 )}
             />
         </div>

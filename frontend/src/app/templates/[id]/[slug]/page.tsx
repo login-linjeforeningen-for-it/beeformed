@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 
 type PageProps = {
-    params: Promise<{ id: string, slug: string }>
+    params: Promise<{ id: string; slug: string }>
 }
 
 export default async function Page({ params }: PageProps) {

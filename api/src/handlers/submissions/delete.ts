@@ -13,10 +13,7 @@ const updateStatusSql = await loadSQL('submissions/updateStatus.sql')
 const countSql = await loadSQL('submissions/countRegistered.sql')
 const waitlistSql = await loadSQL('submissions/selectWaitlistBatch.sql')
 
-export default async function deleteSubmission(
-    req: AuthenticatedRequest<{ Params: IdParams }>,
-    res: FastifyReply
-) {
+export default async function deleteSubmission(req: AuthenticatedRequest<{ Params: IdParams }>, res: FastifyReply) {
     const user = req.user
 
     const result = await runInTransaction(async (client) => {

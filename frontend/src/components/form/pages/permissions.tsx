@@ -7,7 +7,7 @@ import { Trash } from 'lucide-react'
 import { deletePermission, postPermission } from '@utils/api/client'
 import { formatDateTime } from '@utils/dateTime'
 
-export default function EditPermissionsPage({ permissions, formId }: { permissions: GetPermissionsProps, formId: string }) {
+export default function EditPermissionsPage({ permissions, formId }: { permissions: GetPermissionsProps; formId: string }) {
     const router = useRouter()
 
     const [loading, setLoading] = useState(false)
@@ -51,12 +51,11 @@ export default function EditPermissionsPage({ permissions, formId }: { permissio
         }
     }
 
-
     return (
         <div className='w-full min-w-0 space-y-6'>
             <div className='w-full max-w-2xl'>
-                <h2 className='mb-6 text-xl font-semibold text-login-50'>Add Permission</h2>
-                <p className='mb-6 text-login-200'>
+                <h2 className='text-login-50 mb-6 text-xl font-semibold'>Add Permission</h2>
+                <p className='text-login-200 mb-6'>
                     Adding permissions grants users or groups the ability to edit the form and manage submissions.
                 </p>
 
@@ -66,7 +65,7 @@ export default function EditPermissionsPage({ permissions, formId }: { permissio
                         type='text'
                         label='Email'
                         value={formData.email}
-                        onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                     />
 
                     <Input
@@ -74,12 +73,10 @@ export default function EditPermissionsPage({ permissions, formId }: { permissio
                         type='text'
                         label='Group'
                         value={formData.group}
-                        onChange={(e) => setFormData(prev => ({ ...prev, group: e.target.value }))}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, group: e.target.value }))}
                     />
 
-                    {bothFilled && (
-                        <p className='text-sm text-red-400'>Email or Group, not both.</p>
-                    )}
+                    {bothFilled && <p className='text-sm text-red-400'>Email or Group, not both.</p>}
 
                     <div className='flex flex-col gap-3 pt-4 sm:flex-row'>
                         <Button
@@ -94,7 +91,7 @@ export default function EditPermissionsPage({ permissions, formId }: { permissio
             </div>
 
             <div className='w-full max-w-2xl'>
-                <h2 className='mb-6 text-xl font-semibold text-login-50'>Current Permissions</h2>
+                <h2 className='text-login-50 mb-6 text-xl font-semibold'>Current Permissions</h2>
 
                 <Table
                     data={permissions.data}

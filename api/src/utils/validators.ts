@@ -17,7 +17,7 @@ export function validatePublicationWindow(
     publishedAtRaw: string,
     expiresAtRaw: string,
     options: DateRangeValidationOptions = {}
-): { publishedAt: Date, expiresAt: Date } {
+): { publishedAt: Date; expiresAt: Date } {
     const publishedAt = new Date(publishedAtRaw)
     const expiresAt = new Date(expiresAtRaw)
 

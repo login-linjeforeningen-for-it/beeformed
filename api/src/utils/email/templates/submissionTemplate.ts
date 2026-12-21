@@ -10,7 +10,7 @@ const STATUS_TEXT: Record<EmailContent['status'], { header: string; body: string
     waitlisted: { header: 'Added to Waitlist', body: 'You have been added to the waitlist.' },
     rejected: { header: 'Submission Rejected', body: 'Your submission has been rejected.' },
     cancelled: { header: 'Submission Cancelled', body: 'Your submission has been cancelled.' },
-    bumped: { header: 'Moved out of Waitlist', body: 'A spot opened up and you have been moved from the waitlist to registered list.' },
+    bumped: { header: 'Moved out of Waitlist', body: 'A spot opened up and you have been moved from the waitlist to registered list.' }
 }
 
 function generateSubmissionEmailHTML(content: EmailContent, qrCodeImageDataUrl?: string | null): string {
@@ -25,9 +25,11 @@ function generateSubmissionEmailHTML(content: EmailContent, qrCodeImageDataUrl?:
                     <table role="presentation" width="148" border="0" cellspacing="0" cellpadding="0" style="width: 148px; height: 148px; border: 2px dashed rgba(253, 135, 56, 0.3); border-radius: 8px; background-color: #ffffff; border-collapse: separate !important;">
                         <tr>
                             <td align="center" valign="middle" style="width: 148px; height: 148px;">
-                                ${qrCodeImageDataUrl
-                                    ? `<img src="${qrCodeImageDataUrl}" alt="QR code (unblock to view / see attachments)" width="148" height="148" style="width: 148px; height: 148px; display: block; border-radius: 6px;" />`
-                                    : '<span style="display: inline-block; font-family: system-ui, -apple-system, \'Segoe UI\', Roboto, Arial, sans-serif; font-size: 11px; line-height: 14px; color: rgba(253, 135, 56, 0.7); letter-spacing: 1px; text-transform: uppercase; padding: 8px;">QR Unavailable</span>'}
+                                ${
+                                    qrCodeImageDataUrl
+                                        ? `<img src="${qrCodeImageDataUrl}" alt="QR code (unblock to view / see attachments)" width="148" height="148" style="width: 148px; height: 148px; display: block; border-radius: 6px;" />`
+                                        : '<span style="display: inline-block; font-family: system-ui, -apple-system, \'Segoe UI\', Roboto, Arial, sans-serif; font-size: 11px; line-height: 14px; color: rgba(253, 135, 56, 0.7); letter-spacing: 1px; text-transform: uppercase; padding: 8px;">QR Unavailable</span>'
+                                }
                             </td>
                         </tr>
                     </table>

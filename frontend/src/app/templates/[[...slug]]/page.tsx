@@ -16,7 +16,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     const param = await params
     const filters = await searchParams
 
-    const slug = param.slug && (Array.isArray(param.slug) ? param.slug[0] : param.slug) || 'templates'
+    const slug = (param.slug && (Array.isArray(param.slug) ? param.slug[0] : param.slug)) || 'templates'
     const listType: 'templates' | 'shared' = slug === 'shared' ? 'shared' : 'templates'
 
     const search = typeof filters.q === 'string' ? filters.q : ''
@@ -24,9 +24,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     const limit = 14
     const offset = (page - 1) * limit
     const orderBy = typeof filters.column === 'string' ? filters.column : 'created_at'
-    const sort: 'asc' | 'desc' = typeof filters.order === 'string' && (filters.order === 'asc' || filters.order === 'desc')
-        ? filters.order
-        : 'asc'
+    const sort: 'asc' | 'desc' =
+        typeof filters.order === 'string' && (filters.order === 'asc' || filters.order === 'desc') ? filters.order : 'asc'
 
     const filter = {
         search,
@@ -60,16 +59,13 @@ export default async function Page({ params, searchParams }: PageProps) {
                     style={{ viewTransitionName: 'list-controls' }}
                 >
                     <div className='w-full md:w-auto'>
-                        <SearchInput
-                            placeholder='Search templates...'
-                            variant='minimal'
-                        />
+                        <SearchInput placeholder='Search templates...' variant='minimal' />
                     </div>
                     {listType === 'templates' && (
                         <Link
                             href='/templates/create'
                             aria-label='Create template'
-                            className='hidden items-center rounded p-2 transition-colors hover:bg-login-600 md:flex'
+                            className='hover:bg-login-600 hidden items-center rounded p-2 transition-colors md:flex'
                         >
                             <Plus className='inline-block size-6' />
                         </Link>
@@ -77,11 +73,7 @@ export default async function Page({ params, searchParams }: PageProps) {
                 </div>
 
                 <div className='flex min-h-0 flex-1 flex-col'>
-                    <FormsTable
-                        data={templates.data}
-                        resourceType='template'
-                        totalRows={totalItems}
-                    />
+                    <FormsTable data={templates.data} resourceType='template' totalRows={totalItems} />
                 </div>
             </div>
             {listType === 'templates' && <FAB href='/templates/create' label='Create Template' />}

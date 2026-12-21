@@ -3,24 +3,24 @@
 import apiRequest from './request'
 import { FilterProps } from '../types'
 
-export async function getTemplates({search, offset, limit, orderBy, sort}: FilterProps = {}): Promise<GetTemplatesProps> {
+export async function getTemplates({ search, offset, limit, orderBy, sort }: FilterProps = {}): Promise<GetTemplatesProps> {
     const queryParts = new URLSearchParams()
-    if (search)     queryParts.append('search', String(search))
-    if (limit)      queryParts.append('limit', String(limit))
-    if (offset)     queryParts.append('offset', String(offset))
-    if (orderBy)    queryParts.append('order_by', String(orderBy))
-    if (sort)       queryParts.append('sort', String(sort))
+    if (search) queryParts.append('search', String(search))
+    if (limit) queryParts.append('limit', String(limit))
+    if (offset) queryParts.append('offset', String(offset))
+    if (orderBy) queryParts.append('order_by', String(orderBy))
+    if (sort) queryParts.append('sort', String(sort))
 
     return apiRequest({ method: 'GET', path: `templates?${queryParts.toString()}` })
 }
 
-export async function getSharedTemplates({search, offset, limit, orderBy, sort}: FilterProps = {}): Promise<GetTemplatesProps> {
+export async function getSharedTemplates({ search, offset, limit, orderBy, sort }: FilterProps = {}): Promise<GetTemplatesProps> {
     const queryParts = new URLSearchParams()
-    if (search)     queryParts.append('search', String(search))
-    if (limit)      queryParts.append('limit', String(limit))
-    if (offset)     queryParts.append('offset', String(offset))
-    if (orderBy)    queryParts.append('order_by', String(orderBy))
-    if (sort)       queryParts.append('sort', String(sort))
+    if (search) queryParts.append('search', String(search))
+    if (limit) queryParts.append('limit', String(limit))
+    if (offset) queryParts.append('offset', String(offset))
+    if (orderBy) queryParts.append('order_by', String(orderBy))
+    if (sort) queryParts.append('sort', String(sort))
 
     return apiRequest({ method: 'GET', path: `templates/shared?${queryParts.toString()}` })
 }

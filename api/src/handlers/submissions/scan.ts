@@ -7,10 +7,7 @@ import { loadSQL } from '#utils/db/sql.ts'
 const selectSql = await loadSQL('submissions/selectForScan.sql')
 const updateSql = await loadSQL('submissions/updateScanned.sql')
 
-export default async function scanSubmission(
-    req: AuthenticatedRequest<{ Params: ScanParams }>,
-    res: FastifyReply
-) {
+export default async function scanSubmission(req: AuthenticatedRequest<{ Params: ScanParams }>, res: FastifyReply) {
     const result = await runInTransaction(async (client) => {
         const subRes = await client.query(selectSql, [req.params.submissionId, req.params.id])
         if (subRes.rows.length === 0) throw new HttpError(404, 'Submission not found')

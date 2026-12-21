@@ -39,8 +39,8 @@ export async function buildFilteredQuery(
     let searchClause = ''
     if (query.search) {
         const fields = options?.searchFields ?? ['title', 'description']
-        if (fields.some(f => !searchableFieldRegex.test(f))) throw new Error('Invalid search field')
-        const clauses = fields.map(f => `(${f} IS NOT NULL AND POSITION($${params.length + 1} IN LOWER(${f})) > 0)`).join(' OR ')
+        if (fields.some((f) => !searchableFieldRegex.test(f))) throw new Error('Invalid search field')
+        const clauses = fields.map((f) => `(${f} IS NOT NULL AND POSITION($${params.length + 1} IN LOWER(${f})) > 0)`).join(' OR ')
         searchClause = `WHERE (${clauses})`
         params.push(query.search.toLowerCase())
     }
@@ -49,7 +49,7 @@ export async function buildFilteredQuery(
         `WITH _base AS (${base})`,
         'SELECT *, COUNT(*) OVER() AS total_count FROM _base',
         searchClause,
-        `ORDER BY ${orderBy} ${sort} LIMIT $${params.length + 1}${offset > 0 ? ` OFFSET $${params.length + 2}` : ''}`,
+        `ORDER BY ${orderBy} ${sort} LIMIT $${params.length + 1}${offset > 0 ? ` OFFSET $${params.length + 2}` : ''}`
     ]
     const sql = parts.filter(Boolean).join('\n')
 

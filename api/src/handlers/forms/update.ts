@@ -14,10 +14,7 @@ const updateSql = await loadSQL('forms/update.sql')
 const waitlistSql = await loadSQL('submissions/selectWaitlistBatch.sql')
 const batchUpdateStatusSql = await loadSQL('submissions/updateStatusBatch.sql')
 
-export default async function updateForm(
-    req: AuthenticatedRequest<{ Params: IdParams; Body: CreateOrUpdateFormBody }>,
-    res: FastifyReply
-) {
+export default async function updateForm(req: AuthenticatedRequest<{ Params: IdParams; Body: CreateOrUpdateFormBody }>, res: FastifyReply) {
     const body = req.body
     const formId = req.params.id
 
@@ -65,9 +62,11 @@ export default async function updateForm(
             if (waitlistResult.rows.length > 0) {
                 const ids = waitlistResult.rows.map((r: { id: string }) => r.id)
                 await client.query(batchUpdateStatusSql, [ids])
-                toPromote.push(...waitlistResult.rows
-                    .filter((r: { email: string | null }) => r.email)
-                    .map((r: { id: string; email: string }) => ({ id: r.id, email: r.email })))
+                toPromote.push(
+                    ...waitlistResult.rows
+                        .filter((r: { email: string | null }) => r.email)
+                        .map((r: { id: string; email: string }) => ({ id: r.id, email: r.email }))
+                )
             }
         }
 

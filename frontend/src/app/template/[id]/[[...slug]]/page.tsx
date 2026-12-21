@@ -6,7 +6,7 @@ import EditTemplatePermissionsPage from '@components/template/pages/permissions'
 import EditTemplatePage from '@components/template/pages/form'
 
 type PageProps = {
-    params: Promise<{ id: string, slug?: string[] | string }>
+    params: Promise<{ id: string; slug?: string[] | string }>
 }
 
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -48,16 +48,8 @@ export default async function Page({ params }: PageProps) {
     return (
         <PageContainer title={`Template - ${(type.charAt(0).toUpperCase() + type.slice(1)).replace('-', ' ')}`}>
             <div className='mb-4 flex flex-wrap gap-2' style={{ viewTransitionName: 'page-tabs' }}>
-                <Button
-                    text='Fields'
-                    path={`/template/${id}/fields`}
-                    variant={type === 'fields' ? 'primary' : 'secondary'}
-                />
-                <Button
-                    text='Settings'
-                    path={`/template/${id}/settings`}
-                    variant={type === 'settings' ? 'primary' : 'secondary'}
-                />
+                <Button text='Fields' path={`/template/${id}/fields`} variant={type === 'fields' ? 'primary' : 'secondary'} />
+                <Button text='Settings' path={`/template/${id}/settings`} variant={type === 'settings' ? 'primary' : 'secondary'} />
                 <Button
                     text='Permissions'
                     path={`/template/${id}/permissions`}
@@ -65,11 +57,8 @@ export default async function Page({ params }: PageProps) {
                 />
             </div>
             <div className='flex h-full flex-col pt-6 pb-4'>
-                <div className='flex h-full min-w-0 justify-between'>
-                    {renderContent(data)}
-                </div>
+                <div className='flex h-full min-w-0 justify-between'>{renderContent(data)}</div>
             </div>
         </PageContainer>
     )
 }
-

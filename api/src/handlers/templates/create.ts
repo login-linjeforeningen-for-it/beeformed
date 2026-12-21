@@ -6,10 +6,7 @@ import { loadSQL } from '#utils/db/sql.ts'
 
 const insertSql = await loadSQL('templates/insert.sql')
 
-export default async function createTemplate(
-    req: AuthenticatedRequest<{ Body: CreateTemplateBody }>,
-    res: FastifyReply
-) {
+export default async function createTemplate(req: AuthenticatedRequest<{ Body: CreateTemplateBody }>, res: FastifyReply) {
     const body = req.body
 
     const result = await run(insertSql, [
@@ -21,7 +18,7 @@ export default async function createTemplate(
         body.anonymous_submissions || false,
         body.limit ?? null,
         body.waitlist || false,
-        body.multiple_submissions || false,
+        body.multiple_submissions || false
     ])
     return res.status(201).send(result.rows[0])
 }

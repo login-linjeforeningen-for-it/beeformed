@@ -36,34 +36,37 @@ export default function Page() {
 
         if (videoRef.current && videoRef.current.srcObject) {
             const stream = videoRef.current.srcObject as MediaStream
-            stream.getTracks().forEach(track => track.stop())
+            stream.getTracks().forEach((track) => track.stop())
             videoRef.current.srcObject = null
         }
         setIsScanning(false)
     }, [])
 
-    const fetchSubmission = useCallback(async (id: string) => {
-        const submissionId = id.trim()
-        if (!formId || !submissionId) {
-            setError('Invalid QR code or form ID')
-            return
-        }
-
-        setLoadingSubmission(true)
-        try {
-            const result = await scanSubmission(submissionId, formId)
-            setSubmission(result)
-        } catch (err) {
-            console.error(err)
-            if (err instanceof Error) {
-                setError(err.message)
-            } else {
-                setError('Failed to fetch submission details')
+    const fetchSubmission = useCallback(
+        async (id: string) => {
+            const submissionId = id.trim()
+            if (!formId || !submissionId) {
+                setError('Invalid QR code or form ID')
+                return
             }
-        } finally {
-            setLoadingSubmission(false)
-        }
-    }, [formId])
+
+            setLoadingSubmission(true)
+            try {
+                const result = await scanSubmission(submissionId, formId)
+                setSubmission(result)
+            } catch (err) {
+                console.error(err)
+                if (err instanceof Error) {
+                    setError(err.message)
+                } else {
+                    setError('Failed to fetch submission details')
+                }
+            } finally {
+                setLoadingSubmission(false)
+            }
+        },
+        [formId]
+    )
 
     const startScan = useCallback(async () => {
         setError(null)
@@ -137,11 +140,16 @@ export default function Page() {
 
     function getStatusColor(status: string) {
         switch (status) {
-            case 'registered': return 'text-green-500 bg-green-500/10'
-            case 'waitlisted': return 'text-yellow-500 bg-yellow-500/10'
-            case 'cancelled': return 'text-gray-500 bg-gray-500/10'
-            case 'rejected': return 'text-red-500 bg-red-500/10'
-            default: return 'text-login-200 bg-login-900'
+            case 'registered':
+                return 'text-green-500 bg-green-500/10'
+            case 'waitlisted':
+                return 'text-yellow-500 bg-yellow-500/10'
+            case 'cancelled':
+                return 'text-gray-500 bg-gray-500/10'
+            case 'rejected':
+                return 'text-red-500 bg-red-500/10'
+            default:
+                return 'text-login-200 bg-login-900'
         }
     }
 
@@ -189,11 +197,16 @@ export default function Page() {
 
     function getStatusIcon(status: string) {
         switch (status) {
-            case 'registered': return <CheckCircle2 className='size-5' />
-            case 'waitlisted': return <Clock className='size-5' />
-            case 'cancelled': return <XCircle className='size-5' />
-            case 'rejected': return <XCircle className='size-5' />
-            default: return <AlertCircle className='size-5' />
+            case 'registered':
+                return <CheckCircle2 className='size-5' />
+            case 'waitlisted':
+                return <Clock className='size-5' />
+            case 'cancelled':
+                return <XCircle className='size-5' />
+            case 'rejected':
+                return <XCircle className='size-5' />
+            default:
+                return <AlertCircle className='size-5' />
         }
     }
 
@@ -202,8 +215,8 @@ export default function Page() {
             <canvas ref={canvasRef} className='hidden' />
 
             <div className='mx-auto flex w-full max-w-md flex-col items-center gap-6'>
-                <div className={`relative w-full ${!submission || loadingSubmission ? 'aspect-square' : ''} 
-                    overflow-hidden rounded-2xl bg-login-950 shadow-2xl ring-1 ring-login-800`}
+                <div
+                    className={`relative w-full ${!submission || loadingSubmission ? 'aspect-square' : ''} bg-login-950 ring-login-800 overflow-hidden rounded-2xl shadow-2xl ring-1`}
                 >
                     <video
                         ref={videoRef}
@@ -213,24 +226,26 @@ export default function Page() {
                     />
 
                     {(!isScanning && !scannedData && !error) || loadingSubmission ? (
-                        <div className='absolute inset-0 flex flex-col items-center justify-center bg-login-950 text-login-200'>
+                        <div className='bg-login-950 text-login-200 absolute inset-0 flex flex-col items-center justify-center'>
                             <Spinner size='lg' className='mb-4' />
                             <p className='text-sm font-medium'>{loadingSubmission ? 'Fetching details...' : 'Starting camera...'}</p>
                         </div>
                     ) : null}
 
                     {error && (
-                        <div className='absolute inset-0 z-20 flex flex-col items-center justify-center bg-login-950/95 p-6
-                                        text-center text-login-50 backdrop-blur-sm'
-                        >
+                        <div className='bg-login-950/95 text-login-50 absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm'>
                             <div className='mb-4 flex size-12 items-center justify-center rounded-full bg-red-500/10 text-red-500'>
                                 <AlertCircle className='size-6' />
                             </div>
-                            <p className='mb-6 text-sm text-login-200'>{error}</p>
+                            <p className='text-login-200 mb-6 text-sm'>{error}</p>
                             <Button
                                 text='Try Again'
                                 icon={<RotateCcw />}
-                                onClick={() => { setError(null); setScannedData(null); setCameraError(false) }}
+                                onClick={() => {
+                                    setError(null)
+                                    setScannedData(null)
+                                    setCameraError(false)
+                                }}
                                 variant='secondary'
                             />
                         </div>
@@ -238,18 +253,13 @@ export default function Page() {
 
                     {isScanning && !scannedData && !loadingSubmission && (
                         <div className='pointer-events-none absolute inset-0 p-8'>
-                            <div className='relative size-full overflow-hidden rounded-4xl border border-login-800'>
-                                <div className='animate-scan-move absolute inset-0 bg-gradient-to-b
-                                    from-transparent via-login/5 to-transparent' />
+                            <div className='border-login-800 relative size-full overflow-hidden rounded-4xl border'>
+                                <div className='animate-scan-move via-login/5 absolute inset-0 bg-gradient-to-b from-transparent to-transparent' />
                                 {/* Corner Accents */}
-                                <div className='absolute -top-1 -left-1 size-14 rounded-tl-2xl border-t-4
-                                    border-l-4 border-login' />
-                                <div className='absolute -top-1 -right-1 size-14 rounded-tr-2xl border-t-4
-                                    border-r-4 border-login' />
-                                <div className='absolute -bottom-1 -left-1 size-14 rounded-bl-2xl border-b-4
-                                    border-l-4 border-login' />
-                                <div className='absolute -right-1 -bottom-1 size-14 rounded-br-2xl border-r-4
-                                    border-b-4 border-login' />
+                                <div className='border-login absolute -top-1 -left-1 size-14 rounded-tl-2xl border-t-4 border-l-4' />
+                                <div className='border-login absolute -top-1 -right-1 size-14 rounded-tr-2xl border-t-4 border-r-4' />
+                                <div className='border-login absolute -bottom-1 -left-1 size-14 rounded-bl-2xl border-b-4 border-l-4' />
+                                <div className='border-login absolute -right-1 -bottom-1 size-14 rounded-br-2xl border-r-4 border-b-4' />
                             </div>
                         </div>
                     )}
@@ -258,53 +268,38 @@ export default function Page() {
                         <div className='relative z-10 flex flex-col items-center justify-center gap-4 p-6 text-center'>
                             {submission.already_scanned ? (
                                 <div className='mb-2 flex w-full flex-col items-center gap-2'>
-                                    <div className='mb-2 flex size-16 items-center justify-center rounded-full bg-yellow-500/10
-                                                    text-yellow-500 ring-1 ring-yellow-500/20'
-                                    >
+                                    <div className='mb-2 flex size-16 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500 ring-1 ring-yellow-500/20'>
                                         <AlertCircle className='size-10' />
                                     </div>
-                                    <h3 className='text-xl font-bold text-yellow-500'>
-                                        Already Scanned
-                                    </h3>
-                                    <p className='text-sm text-login-200'>
-                                        Scanned: {formatDateTime(submission.scanned_at!)}
-                                    </p>
+                                    <h3 className='text-xl font-bold text-yellow-500'>Already Scanned</h3>
+                                    <p className='text-login-200 text-sm'>Scanned: {formatDateTime(submission.scanned_at!)}</p>
                                 </div>
                             ) : (
-                                <h3 className='text-xl font-bold text-white'>
-                                    Submission Scanned
-                                </h3>
+                                <h3 className='text-xl font-bold text-white'>Submission Scanned</h3>
                             )}
 
-                            <div className='w-full card-row p-4'>
-                                <div className='mb-1 flex items-center gap-3 text-login-100'>
-                                    <User className='size-4 text-login-200' />
+                            <div className='card-row w-full p-4'>
+                                <div className='text-login-100 mb-1 flex items-center gap-3'>
+                                    <User className='text-login-200 size-4' />
                                     <span className='text-sm font-medium'>Name</span>
                                 </div>
-                                <p className='pl-7 text-left text-lg font-semibold text-white'>
-                                    {submission.user_name || 'Anonymous'}
-                                </p>
+                                <p className='pl-7 text-left text-lg font-semibold text-white'>{submission.user_name || 'Anonymous'}</p>
                             </div>
 
-                            <div className='w-full card-row p-4'>
-                                <div className='mb-2 flex items-center gap-3 text-login-100'>
-                                    <Clock className='size-4 text-login-200' />
+                            <div className='card-row w-full p-4'>
+                                <div className='text-login-100 mb-2 flex items-center gap-3'>
+                                    <Clock className='text-login-200 size-4' />
                                     <span className='text-sm font-medium'>Status</span>
                                 </div>
-                                <div className={`ml-7 flex w-fit gap-2 rounded-full px-3 py-1.5 text-sm font-semibold
-                                    ${getStatusColor(submission.status)}`}
+                                <div
+                                    className={`ml-7 flex w-fit gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ${getStatusColor(submission.status)}`}
                                 >
                                     {getStatusIcon(submission.status)}
                                     <span className='capitalize'>{submission.status}</span>
                                 </div>
                             </div>
 
-                            <Button
-                                text='Scan Next'
-                                icon={<ScanQrCode />}
-                                variant='primary'
-                                onClick={handleContinue}
-                            />
+                            <Button text='Scan Next' icon={<ScanQrCode />} variant='primary' onClick={handleContinue} />
                         </div>
                     )}
                 </div>
@@ -315,7 +310,7 @@ export default function Page() {
                             <div className='flex flex-col gap-6'>
                                 <div className='space-y-1'>
                                     <h3 className='text-sm font-semibold tracking-wider text-white uppercase'>Manual Search</h3>
-                                    <p className='text-xs text-login-200'>Search for a submission if the QR code cannot be scanned.</p>
+                                    <p className='text-login-200 text-xs'>Search for a submission if the QR code cannot be scanned.</p>
                                 </div>
                                 <div className='flex flex-col gap-4'>
                                     <Input
@@ -344,8 +339,8 @@ export default function Page() {
                         </div>
 
                         {searchResults.length > 0 && (
-                            <div className='mt-6 no-scrollbar max-h-96 w-full space-y-3 overflow-y-auto'>
-                                {searchResults.map(result => (
+                            <div className='no-scrollbar mt-6 max-h-96 w-full space-y-3 overflow-y-auto'>
+                                {searchResults.map((result) => (
                                     <MobileCard
                                         key={result.id}
                                         title={result.user_name || 'Anonymous'}
@@ -353,9 +348,14 @@ export default function Page() {
                                         details={[{ label: 'ID', value: result.id }]}
                                         status={{
                                             label: result.status,
-                                            color: result.status === 'registered' ? 'green' :
-                                                result.status === 'waitlisted' ? 'yellow' :
-                                                    result.status === 'rejected' ? 'red' : 'gray'
+                                            color:
+                                                result.status === 'registered'
+                                                    ? 'green'
+                                                    : result.status === 'waitlisted'
+                                                      ? 'yellow'
+                                                      : result.status === 'rejected'
+                                                        ? 'red'
+                                                        : 'gray'
                                         }}
                                         onClick={() => handleSelectSubmission(result.id)}
                                     />

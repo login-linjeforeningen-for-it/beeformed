@@ -28,8 +28,6 @@ interface FormData {
     user_has_submitted?: boolean
 }
 
-
-
 export default function FormRenderer({ form, submission }: { form: FormData; submission?: Submission }) {
     const [loading, setLoading] = useState(false)
     const registeredCount = form.registered_count
@@ -37,7 +35,7 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
     const isWaitlist = isFull && form.waitlist
     const blockMultiple = !form.multiple_submissions && form.user_has_submitted
     const canSubmit = (!isFull || form.waitlist) && !blockMultiple
-    const showFields = ( !isFull || form.waitlist ) && ( !blockMultiple || submission )
+    const showFields = (!isFull || form.waitlist) && (!blockMultiple || submission)
     const router = useRouter()
 
     function hasRequiredValue(field: FormField, rawValue: string | undefined): boolean {
@@ -93,14 +91,14 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
         setLoading(true)
 
         try {
-            const fields = form.fields.map(field => ({
+            const fields = form.fields.map((field) => ({
                 field_id: field.id,
                 value: formData[field.id] || ''
             }))
 
-            const result = await postSubmission(form.id, { fields }) as { id: string; status: 'registered' | 'waitlisted' }
+            const result = (await postSubmission(form.id, { fields })) as { id: string; status: 'registered' | 'waitlisted' }
 
-            toast.success(result.status === 'waitlisted' ? 'You\'ve been added to the waitlist!' : 'Form submitted successfully!')
+            toast.success(result.status === 'waitlisted' ? "You've been added to the waitlist!" : 'Form submitted successfully!')
             setFormData({})
             router.push(`/submissions/${result.id}`)
         } catch (error) {
@@ -114,7 +112,7 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
         const value = formData[field.id] || ''
         const setValue = (newValue: string | number) => {
             if (submission || blockMultiple) return
-            setFormData(prev => ({ ...prev, [field.id]: String(newValue) }))
+            setFormData((prev) => ({ ...prev, [field.id]: String(newValue) }))
         }
 
         const disabled = !!submission || blockMultiple
@@ -194,7 +192,7 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
                         label={field.title}
                         description={field.description || undefined}
                         value={value}
-                        options={radioOptions.map(option => ({ value: option, label: option }))}
+                        options={radioOptions.map((option) => ({ value: option, label: option }))}
                         onChange={(value) => setValue(value)}
                         required={field.required}
                         disabled={disabled}
@@ -212,7 +210,7 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
                             type='checkbox'
                             label={field.title}
                             description={field.description || undefined}
-                            options={checkboxOptions.map(option => ({ value: option, label: option }))}
+                            options={checkboxOptions.map((option) => ({ value: option, label: option }))}
                             value={selectedValues}
                             onChange={(newValues) => {
                                 setValue(newValues.join(','))
@@ -302,48 +300,39 @@ export default function FormRenderer({ form, submission }: { form: FormData; sub
         <form onSubmit={handleSubmit} className='h-full space-y-6'>
             {!submission && blockMultiple && (
                 <Alert variant='warning'>
-                    <p>
-                        You have already submitted this form. Multiple submissions are not allowed.
-                    </p>
+                    <p>You have already submitted this form. Multiple submissions are not allowed.</p>
                 </Alert>
             )}
 
             {!submission && !blockMultiple && isFull && !form.waitlist && (
                 <Alert variant='warning'>
-                    <p>
-                        This form is currently full.
-                    </p>
+                    <p>This form is currently full.</p>
                 </Alert>
             )}
 
             {!submission && !blockMultiple && isWaitlist && (
                 <Alert variant='info'>
-                    <p>
-                        This form is full. Submitting now will place you on the waitlist.
-                    </p>
+                    <p>This form is full. Submitting now will place you on the waitlist.</p>
                 </Alert>
             )}
 
-            {showFields && form.fields
-                .sort((a, b) => a.field_order - b.field_order)
-                .map(field => (
-                    <div key={field.id} className='max-w-2xl'>
-                        {renderField(field)}
-                    </div>
-                ))
-            }
+            {showFields &&
+                form.fields
+                    .sort((a, b) => a.field_order - b.field_order)
+                    .map((field) => (
+                        <div key={field.id} className='max-w-2xl'>
+                            {renderField(field)}
+                        </div>
+                    ))}
 
             {!submission && canSubmit && (
                 <div className='max-w-2xl'>
                     <button
                         type='submit'
                         disabled={loading}
-                        className='w-full cursor-pointer rounded-md bg-login px-4 py-3
-                            font-medium text-white transition-colors
-                            hover:bg-orange-400 focus:ring-2 focus:ring-login focus:ring-offset-2
-                            focus:ring-offset-login-700 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
+                        className='bg-login focus:ring-login focus:ring-offset-login-700 w-full cursor-pointer rounded-md px-4 py-3 font-medium text-white transition-colors hover:bg-orange-400 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
                     >
-                        {loading ? 'Submitting...' : (isWaitlist ? 'Join Waitlist' : 'Submit Form')}
+                        {loading ? 'Submitting...' : isWaitlist ? 'Join Waitlist' : 'Submit Form'}
                     </button>
                 </div>
             )}
