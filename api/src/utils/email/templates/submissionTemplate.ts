@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 import type { EmailContent, EmailTemplate } from '../sendSMTP.ts'
 import { generateQRCodeImage } from '#utils/qrGenerator.ts'
 import config from '#constants'

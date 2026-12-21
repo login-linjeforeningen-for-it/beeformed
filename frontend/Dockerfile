@@ -1,5 +1,5 @@
 # Builder
-FROM oven/bun:1.4.5-alpine AS builder
+FROM oven/bun:1.5.0-alpine AS builder
 WORKDIR /app
 
 ARG NEXT_PUBLIC_API_URL
@@ -9,11 +9,10 @@ COPY package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile
 
 COPY . .
-RUN bun run lint
 RUN bun run build
 
 # Runtime
-FROM oven/bun:1.4.5-alpine
+FROM oven/bun:1.5.0-alpine
 WORKDIR /app
 
 RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app

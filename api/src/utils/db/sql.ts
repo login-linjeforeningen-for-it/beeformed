@@ -1,6 +1,4 @@
 import type { SQLParamType } from '#db'
-import { readFile } from 'fs/promises'
-import { join } from 'path'
 
 const sqlCache = new Map<string, string>()
 const identifierRegex = /^[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)?$/
@@ -16,7 +14,7 @@ export async function loadSQL(file: string) {
     if (sqlCache.has(file)) {
         return sqlCache.get(file)!
     }
-    const content = await readFile(join(process.cwd(), 'src/queries/', file), 'utf-8')
+    const content = await Bun.file(`src/queries/${file}`).text()
     sqlCache.set(file, content)
     return content
 }

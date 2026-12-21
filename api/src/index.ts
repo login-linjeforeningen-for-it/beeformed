@@ -6,8 +6,6 @@ import {
     validatorCompiler,
     hasZodFastifySchemaValidationErrors
 } from 'fastify-type-provider-zod'
-import fs from 'fs'
-import path from 'path'
 import config from '#constants'
 import apiRoutes from './routes.ts'
 import getFavicon from './handlers/favicon/get.ts'
@@ -87,7 +85,7 @@ fastify.register(cors, {
 })
 
 fastify.decorate('appConfig', config)
-fastify.decorate('favicon', fs.readFileSync(path.join(process.cwd(), 'public', 'favicon.ico')))
+fastify.decorate('favicon', await Bun.file('public/favicon.ico').bytes())
 fastify.register(apiRoutes, { prefix: '/api' })
 fastify.register(userCleanupScheduler)
 fastify.register(formCleanupScheduler)

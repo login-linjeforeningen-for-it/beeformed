@@ -2,7 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 
 declare module 'fastify' {
     interface FastifyInstance {
-        favicon: Buffer
+        favicon: Uint8Array
     }
 }
 
